@@ -89,7 +89,7 @@ export default {
 
 .scenario-card-text {
   margin-top:10px;
-  font-family: 'Manrope';
+  font-family: 'Manrope-Medium';
   font-weight: 500;
   font-size: 15px;
   line-height: 20px;

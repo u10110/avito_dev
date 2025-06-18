@@ -47,21 +47,25 @@ export default {
 @font-face {
     font-family: 'Aeroport';
     src: local('Aeroport'), local('Aeroport'),
-    url('@/assets/fonts/Aeroport-Bold.woff') format('woff');
+    url('@/assets/fonts/Aeroport-regular.otf') format('otf'),
+    url('@/assets/fonts/Aeroport-regular.ttf') format('truetype');
     font-weight: 300;
     font-style: normal;
   }
+
 @font-face {
-  font-family: 'Manrope';
-  src: local('Manrope-wght'), local('Manrope-wght'),
-  url('@/assets/fonts/Manrope-VariableFont_wght.ttf') format('truetype');
+  font-family: 'Aeroport-medium';
+  src: local('Aeroport-medium'), local('Aeroport-medium'),
+  url('@/assets/fonts/Aeroport-medium.otf') format('otf'),
+  url('@/assets/fonts/Aeroport-medium.ttf') format('truetype');
   font-weight: 300;
   font-style: normal;
 }
 @font-face {
   font-family: 'Manrope-Medium';
   src: local('Manrope-Medium'), local('Manrope-Medium'),
-  url('@/assets/fonts/Manrope-Medium.ttf') format('truetype');
+  url('@/assets/fonts/Manrope_Cut_008-Medium.ttf') format('truetype'),
+  url('@/assets/fonts/Manrope_Cut_008-Medium.eot') format('eot');
   font-weight: 300;
   font-style: normal;
 }
@@ -81,7 +85,7 @@ export default {
  }
 
  .header-title h1 {
-   font-family: Aeroport;
+   font-family: Aeroport-medium;
    font-weight: 500;
    font-size: 110px;
    leading-trim: Cap height;
