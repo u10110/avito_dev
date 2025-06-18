@@ -126,7 +126,7 @@ export default {
  }
 
  .footer div{
-   font-family: 'Manrope';
+   font-family: 'Manrope-Medium';
    font-weight: 500;
    font-size: 18px;
    leading-trim: Cap height;
