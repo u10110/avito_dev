@@ -1,26 +1,115 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
+  <main>
+    <div align="center">
+      <section class="page">
+        <div class="logo"  align="left">
+          <img src="@/assets/logo.svg"/>
+        </div>
+        <div class="header"  align="left">
+          <div class="header-title">
+            <h1 class="top-header">25 ключевых сценариев</h1>
+            <h1>опыта &nbsp;<img src="@/assets/header-box.svg" /> покупки </h1>
+            <h1>и <img src="@/assets/header-hands.svg" />  продажи на Авито</h1>
+          </div>
+        </div>
+        <div class="header-text"   align="left">
+          <div style="width: 65%">
+            Мы стремимся сделать опыт продавцов и покупателей максимально удобным и приятным.
+            Для этого мы запускаем портал с ключевыми пользовательскими сценариями.
+          </div>
+        </div>
+        <MainProgress/>
+        <ScenariosBlock/>
+      </section>
+    </div>
+  </main>
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld.vue'
+import MainProgress from '@/components/MainProgress'
+import ScenariosBlock from '@/components/ScenariosBlock'
 
 export default {
-  name: 'App',
   components: {
-    HelloWorld
+    MainProgress,
+    ScenariosBlock
   }
 }
 </script>
 
 <style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 60px;
+@font-face {
+    font-family: 'Aeroport';
+    src: local('Aeroport'), local('Aeroport'),
+    url('@/assets/fonts/Aeroport-Bold.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+  }
+@font-face {
+  font-family: 'Manrope';
+  src: local('Manrope-wght'), local('Manrope-wght'),
+  url('@/assets/fonts/Manrope-VariableFont_wght.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
 }
+@font-face {
+  font-family: 'Manrope-Medium';
+  src: local('Manrope-Medium'), local('Manrope-Medium'),
+  url('@/assets/fonts/Manrope-Medium.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+}
+ body {
+   background: black;
+ }
+ .page {
+   max-width: 1440px;
+ }
+ .logo {
+   width: 100%;
+   padding: 70px 35px 35px 35px;
+ }
+ .header {
+   width: 100%;
+   padding: 35px;
+ }
+
+ .header-title h1 {
+   font-family: Aeroport;
+   font-weight: 500;
+   font-size: 110px;
+   leading-trim: Cap height;
+   line-height: 90%;
+   color: #FFFFFF;
+ }
+
+.header-title h1 img{
+  vertical-align:middle;
+}
+
+.top-header {
+  font-family: Aeroport;
+  font-weight: 500;
+  font-size: 110px;
+  leading-trim: Cap height;
+  line-height: 90%;
+  background: linear-gradient(90deg, #468648 0%, #7ACD7C 55.6%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+ .header-text {
+   font-family: 'Manrope-Medium';
+
+   font-size: 32px;
+   leading-trim: Cap height;
+   line-height: 126%;
+   letter-spacing: 0%;
+   color: #FFFFFF;
+   padding: 35px 35px 70px 35px;
+ }
+
+
 </style>
