@@ -1,32 +1,34 @@
 <template>
   <main>
-    <div align="center">
-      <section class="page">
-        <div class="logo"  align="left">
-          <img src="@/assets/logo.svg"/>
-        </div>
-        <div class="header"  align="left">
-          <div class="header-title">
-            <h1 class="top-header">25 ключевых сценариев</h1>
-            <h1>опыта &nbsp;<img src="@/assets/header-box.svg" /> покупки </h1>
-            <h1>и <img src="@/assets/header-hands.svg" />  продажи на Авито</h1>
+    <div class="bg1">
+      <div align="center" class="bg2">
+        <section class="page">
+          <div class="logo"  align="left">
+            <img src="@/assets/logo.svg"/>
           </div>
-        </div>
-        <div class="header-text"   align="left">
-          <div style="width: 65%">
-            Мы стремимся сделать опыт продавцов и покупателей максимально удобным и приятным.
-            Для этого мы запускаем портал с ключевыми пользовательскими сценариями.
+          <div class="header"  align="left">
+            <div class="header-title">
+              <h1 class="top-header">25 ключевых сценариев</h1>
+              <h1>опыта &nbsp;<img src="@/assets/header-box.svg" /> покупки </h1>
+              <h1>и <img src="@/assets/header-hands.svg" />  продажи на Авито</h1>
+            </div>
           </div>
-        </div>
-        <MainProgress/>
-        <ScenariosBlock/>
-        <div class="footer" align="center">
-          <img src="@/assets/logo.svg"/>
-          <div>
-            25 ключевых сценариев опыта покупки<br/> и продажи на Авито
+          <div class="header-text"   align="left">
+            <div style="width: 65%">
+              Мы стремимся сделать опыт продавцов и покупателей максимально удобным и приятным.
+              Для этого мы запускаем портал с ключевыми пользовательскими сценариями.
+            </div>
           </div>
-        </div>
-      </section>
+          <MainProgress/>
+          <ScenariosBlock/>
+          <div class="footer" align="center">
+            <img src="@/assets/logo.svg"/>
+            <div>
+              25 ключевых сценариев опыта покупки<br/> и продажи на Авито
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
   </main>
 </template>
@@ -71,6 +73,16 @@ export default {
 }
  body {
    background: black;
+ }
+ .bg1{
+   background-image: url('@/assets/bg1.svg') ;
+   background-position: 0% 25%;
+   background-repeat:none;
+ }
+ .bg2{
+    background-image: url('@/assets/bg2.svg');
+    background-position: 100% 75%;
+    background-repeat:none;
  }
  .page {
    max-width: 1440px;
