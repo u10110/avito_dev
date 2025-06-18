@@ -20,6 +20,12 @@
         </div>
         <MainProgress/>
         <ScenariosBlock/>
+        <div class="footer" align="center">
+          <img src="@/assets/logo.svg"/>
+          <div>
+            25 ключевых сценариев опыта покупки<br/> и продажи на Авито
+          </div>
+        </div>
       </section>
     </div>
   </main>
@@ -109,6 +115,24 @@ export default {
    letter-spacing: 0%;
    color: #FFFFFF;
    padding: 35px 35px 70px 35px;
+ }
+
+ .footer {
+   padding-top:200px;
+ }
+
+ .footer div{
+   font-family: 'Manrope';
+   font-weight: 500;
+   font-size: 18px;
+   leading-trim: Cap height;
+   line-height: 126%;
+   letter-spacing: 0%;
+   text-align: center;
+   color: #FFFFFF;
+   margin: 34px;
+   text-align: center;
+   opacity: 0.4;
  }
 
 

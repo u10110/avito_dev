@@ -1,0 +1,116 @@
+<template>
+  <div class="scenario-card">
+    <div class="scenario-card-img">
+      <div></div>
+    </div>
+    <hr/>
+    <div class="scenario-card-body" >
+      <strong>Мебель на заказ</strong>
+      <div class="scenario-card-text">
+        Как покупатель, я хочу приобрести кухню на заказ с доставкой и сборкой на дому
+      </div>
+      <div class="scenario-card-progress">
+        <v-row
+            align="start"
+            no-gutters
+        >
+          <v-col cols="3"  align="center" class="scenario-card-progress-small">
+            <v-progress-linear
+                bg-color="surface-variant"
+                class="mb-6"
+                color="primary"
+                height="10"
+                model-value="50"
+                buffer-value="2"
+                rounded="pill"
+            ></v-progress-linear>
+          </v-col>
+          <v-col align="left" class="scenario-card-progress-descr">
+            4 из 8 исправлено
+          </v-col>
+        </v-row>
+      </div>
+    </div>
+  </div>
+
+</template>
+
+<script>
+//import gql from 'graphql-tag'
+
+export default {
+  setup() {
+
+
+    // expose to template and other options API hooks
+    return {
+    }
+  },
+  apollo: {
+  }
+}
+</script>
+
+
+<style>
+.scenario-card {
+  background-color: #171717;
+  width:326px;
+  border-radius: 24px;
+}
+.scenario-card-img {
+  padding:16px ;
+
+}
+
+.scenario-card-img div{
+  width:294px;
+  height:294px;
+  border-radius: 1000px;
+  background-color: #292929;
+}
+
+
+.scenario-card-body {
+  padding: 28px;
+  width:326px;
+  height: 240px;
+  color: #FFFFFF;
+}
+
+.scenario-card-body strong{
+  font-family: Aeroport;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 100%;
+  letter-spacing: -2%;
+
+}
+
+.scenario-card-text {
+  margin-top:10px;
+  font-family: 'Manrope';
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0%;
+  height: 136px;
+}
+
+.scenario-card-progress-descr {
+  padding-left: 15px !important;
+  font-family: 'Manrope-Medium';
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 16px;
+  letter-spacing: 0%;
+  opacity: 0.5;
+}
+.scenario-card-progress-small {
+  margin-top:5px;
+}
+
+.scenario-card-progress-small .bg-primary {
+  background: linear-gradient(90deg, #468648 0%, #7ACD7C 100%) !important;
+}
+</style>
