@@ -10,28 +10,42 @@
 
   </div>
   <div align="left">
-
-    <CardBlock/>
-
+    <CardBlock class="cursor-pointer" @click="openIssues(1)"/>
+  </div>
+  <div class="scenarios-dialog">
+    <IssuesDialog @interface="getChildInterface"/>
   </div>
 </template>
 
 <script>
 //import gql from 'graphql-tag'
-import FilterRow from '@/components/Scenarios/FilterRow'
-import CardBlock from '@/components/Scenarios/CardBlock'
+import FilterRow from '@/components/Scenarios/FilterRow';
+import CardBlock from '@/components/Scenarios/CardBlock';
+import IssuesDialog from '@/components/IssuesDialog';
+
 
 export default {
   components: {
     FilterRow,
-    CardBlock
+    CardBlock,
+    IssuesDialog
+  },
+  childInterface: {
+    openIssues: () => {}
   },
   setup() {
-
-
     // expose to template and other options API hooks
     return {
     }
+  },
+  methods: {
+    openIssues() {
+      this.$options.childInterface.openIssues();
+    },
+    getChildInterface(childInterface) {
+      this.$options.childInterface = childInterface;
+    },
+
   },
   apollo: {
   }
@@ -69,6 +83,10 @@ hr {
   text-align: right;
   color: #FFFFFF;
   opacity: 0.5;
+}
+
+.scenarios-dialog{
+  position: absolute;
 }
 
 </style>

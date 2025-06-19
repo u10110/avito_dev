@@ -45,6 +45,9 @@ import App from './App.vue'
 
 
 const vuetify = createVuetify({
+    theme: {
+        defaultTheme: 'dark'
+    },
     components,
     directives,
 })

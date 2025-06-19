@@ -151,5 +151,7 @@ export default {
    opacity: 0.4;
  }
 
-
+.cursor-pointer{
+  cursor: pointer;
+}
 </style>
