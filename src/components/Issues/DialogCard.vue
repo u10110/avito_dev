@@ -4,36 +4,6 @@
       <v-col>
           <div class="issue-title">Неточность или отсутствие фильтров по нужным параметрам</div>
           <div class="issue-jira-link">Тикет в Jira:  <img  height="14" src="@/assets/link-variant.svg"> <a href="" >AL-3708</a></div>
-          <div class="issue-title-arrow-steps">
-            <div class="first-arrow">
-              <div class="fletching">
-                <img src="@/assets/arrow-steps/arrow-fletching-blue.svg" />
-              </div>
-              <div class="shaft blue">В работе</div>
-              <div class="arrowhead">
-                <img src="@/assets/arrow-steps/arrowhead-blue.svg" />
-              </div>
-            </div>
-            <div class="second-arrow">
-              <div class="fletching">
-                <img src="@/assets/arrow-steps/arrow-fletching.svg" />
-              </div>
-              <div class="shaft">MAV</div>
-              <div class="steps-slash">
-                <img src="@/assets/arrow-steps/step-slash-w-nxt.svg" />
-              </div>
-              <div class="shaft">7</div>
-              <div class="steps-slash">
-                <img src="@/assets/arrow-steps/step-slash-w-nxt.svg" />
-              </div>
-              <div class="shaft">10</div>
-              <div class="end-fletching">
-                <img src="@/assets/arrow-steps/arrow-fletching.svg" />
-              </div>
-            </div>
-            <div class="clear"></div>
-          </div>
-
       </v-col>
       <v-col>
         <div class="issue-text">
@@ -41,6 +11,44 @@
           «индивидуальный проект», «по готовым размерам» или «под ключ».
 
           Приходится вручную просматривать множество неподходящих объявлений.
+        </div>
+      </v-col>
+    </v-row>
+    <v-row>
+      <v-col>
+        <div class="issue-title-arrow-steps">
+          <div class="first-arrow">
+            <div class="fletching">
+              <img src="@/assets/arrow-steps/arrow-fletching-blue.svg" />
+            </div>
+            <div class="shaft blue">В работе</div>
+            <div class="arrowhead">
+              <img src="@/assets/arrow-steps/arrowhead-blue.svg" />
+            </div>
+          </div>
+          <div class="second-arrow">
+            <div class="fletching">
+              <img src="@/assets/arrow-steps/arrow-fletching.svg" />
+            </div>
+            <div class="shaft">MAV</div>
+            <div class="steps-slash">
+              <img src="@/assets/arrow-steps/step-slash-w-nxt.svg" />
+            </div>
+            <div class="shaft">7</div>
+            <div class="steps-slash">
+              <img src="@/assets/arrow-steps/step-slash-w-nxt.svg" />
+            </div>
+            <div class="shaft">10</div>
+            <div class="end-fletching">
+              <img src="@/assets/arrow-steps/arrow-fletching.svg" />
+            </div>
+          </div>
+          <div class="clear"></div>
+        </div>
+      </v-col>
+      <v-col>
+        <div class="issue-images">
+          <a :href="require('@/assets/f6014173a1bdaf1a6073a70c35935be6f06f2bb4.png')" target="_blank" ><img src="@/assets/f6014173a1bdaf1a6073a70c35935be6f06f2bb4.png" width="44" height="44"></a>
         </div>
       </v-col>
     </v-row>
@@ -90,6 +98,16 @@ export default {
   line-height: 138%;
   letter-spacing: 0%;
 }
+
+.issue-images {
+  padding-top: 10px;
+}
+
+
+.issue-images img{
+  border-radius: 8px;
+}
+
 .issue-jira-link {
   font-family: 'Manrope-Medium';
   font-weight: 500;
