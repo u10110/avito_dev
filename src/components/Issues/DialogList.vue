@@ -1,17 +1,16 @@
 <template>
- <div>
-
+ <div class="dialog-list">
+   <DialogCard/>
  </div>
-
 </template>
 
 <script>
 //import gql from 'graphql-tag'
-
+import DialogCard from '@/components/Issues/DialogCard';
 
 export default {
   components: {
-
+    DialogCard
   },
   setup() {
 
@@ -29,5 +28,7 @@ export default {
 </script>
 
 <style>
-
+.dialog-list {
+  padding: 12px  48px;
+}
 </style>

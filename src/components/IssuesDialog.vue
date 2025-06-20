@@ -56,6 +56,7 @@
 
 <script>
 import { ref } from 'vue'
+import DialogList from '@/components/Issues/DialogList';
 
 export default {
   mounted() {
@@ -63,6 +64,7 @@ export default {
     this.emitInterface();
   },
   components: {
+    DialogList
   },
   setup() {
     const issueModal = ref(0)

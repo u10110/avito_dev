@@ -63,6 +63,7 @@ export default {
   font-weight: 300;
   font-style: normal;
 }
+
 @font-face {
   font-family: 'Manrope-Medium';
   src: local('Manrope-Medium'), local('Manrope-Medium'),
@@ -71,6 +72,16 @@ export default {
   font-weight: 300;
   font-style: normal;
 }
+
+@font-face {
+  font-family: 'Manrope-Bold';
+  src: local('Manrope-Medium'), local('Manrope-Medium'),
+  url('@/assets/fonts/Manrope_Cut_008-ExtraBold.ttf') format('truetype'),
+  url('@/assets/fonts/Manrope_Cut_008-ExtraBold.eot') format('eot');
+  font-weight: 300;
+  font-style: normal;
+}
+
  body {
    background: black;
  }
