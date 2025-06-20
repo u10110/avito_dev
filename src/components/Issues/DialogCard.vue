@@ -79,7 +79,7 @@ export default {
 <style>
 .issue-card {
    border-radius: 24px;
-  padding: 32px;
+  padding: 32px 32px 20px 32px;
   background-color: #292929;
 }
 .issue-title {
