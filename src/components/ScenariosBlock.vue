@@ -268,17 +268,13 @@ hr {
 }
 
 .scenarios-list {
-  padding: 0 32px;
+  padding: 0 8px;
 }
 
 .scenarios-list > div {
   float: left;
-  margin-right: 24px;
+  margin-left: 24px;
   margin-top: 24px;
-}
-
-.scenarios-list > div:nth-child(4) {
-  margin-right: 0px;
 }
 
 
