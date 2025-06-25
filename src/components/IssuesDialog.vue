@@ -67,7 +67,7 @@ export default {
     DialogList
   },
   setup() {
-    const issueModal = ref(0)
+    const issueModal = ref(null)
     const onlyCompeted = false;
 
 

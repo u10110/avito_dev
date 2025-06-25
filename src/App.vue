@@ -38,6 +38,9 @@ import MainProgress from '@/components/MainProgress'
 import ScenariosBlock from '@/components/ScenariosBlock'
 
 export default {
+  created () {
+    document.title = "25 ключевых сценариев опыта  покупки и продажи на Авито";
+  },
   components: {
     MainProgress,
     ScenariosBlock
