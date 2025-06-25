@@ -5,10 +5,13 @@
     </div>
     <hr/>
     <div class="scenario-card-body" >
-      <strong>{{ title }}</strong>
-      <div class="scenario-card-text">
-        {{ description }}
+      <div  class="scenario-card-body-text"  >
+        <strong>{{ title }}</strong>
+        <div class="scenario-card-text">
+          {{ description }}
+        </div>
       </div>
+
       <div class="scenario-card-progress">
         <v-row
             align="start"
@@ -63,18 +66,22 @@ export default {
 }
 
 .scenario-card-img div{
-  width:294px;
-  height:294px;
+  width:326px;
+  height:326px;
   border-radius: 1000px;
   background-color: #292929;
 }
 
 
 .scenario-card-body {
-  padding: 28px;
+  padding: 20px;
   width:326px;
-  height: 240px;
+  height: 262px;
   color: #FFFFFF;
+}
+
+.scenario-card-body-text {
+  height: 206px;
 }
 
 .scenario-card-body strong{
@@ -93,7 +100,6 @@ export default {
   font-size: 15px;
   line-height: 20px;
   letter-spacing: 0%;
-  height: 136px;
 }
 
 .scenario-card-progress-descr {
