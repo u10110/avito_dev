@@ -100,7 +100,8 @@ export default {
   background-color: #171717;
   padding: 20px 35px;
   border-radius: 20px;
-  color: #FFFFFF;
+  color: #FFFFFF !important;
+  margin: 0px 32px;
 }
 .progress-block h3{
   font-family: Aeroport;
@@ -147,6 +148,9 @@ export default {
   margin-top: 23px;
 }
 
+.progress-block .v-icon {
+  color: #FFFFFF !important;
+}
 
 
 </style>

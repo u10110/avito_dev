@@ -3,7 +3,8 @@
     <v-row  justify="left" >
       <v-col>
           <div class="issue-title">Неточность или отсутствие фильтров по нужным параметрам</div>
-          <div class="issue-jira-link">Тикет в Jira:  <img  height="14" src="@/assets/link-variant.svg"> <a href="" >AL-3708</a></div>
+          <div class="issue-jira-link">Тикет в Jira:
+            <img  height="14" src="@/assets/link-variant.svg"> <a href="" >AL-3708</a></div>
       </v-col>
       <v-col>
         <div class="issue-text">
@@ -48,7 +49,9 @@
       </v-col>
       <v-col>
         <div class="issue-images">
-          <a :href="require('@/assets/f6014173a1bdaf1a6073a70c35935be6f06f2bb4.png')" target="_blank" ><img src="@/assets/f6014173a1bdaf1a6073a70c35935be6f06f2bb4.png" width="44" height="44"></a>
+          <a :href="require('@/assets/f6014173a1bdaf1a6073a70c35935be6f06f2bb4.png')" target="_blank" >
+            <img src="@/assets/f6014173a1bdaf1a6073a70c35935be6f06f2bb4.png" width="44" height="44">
+          </a>
         </div>
       </v-col>
     </v-row>

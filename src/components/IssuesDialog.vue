@@ -97,6 +97,9 @@ export default {
 </script>
 
 <style>
+.v-overlay{
+  backdrop-filter: blur(5px);
+}
 .issues-dialog h1 {
   font-family: Aeroport;
   font-weight: 500;

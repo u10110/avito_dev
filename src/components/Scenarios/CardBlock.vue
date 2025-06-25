@@ -1,13 +1,13 @@
 <template>
   <div class="scenario-card">
     <div class="scenario-card-img">
-      <div></div>
+      <div><img :src=img /></div>
     </div>
     <hr/>
     <div class="scenario-card-body" >
-      <strong>Мебель на заказ</strong>
+      <strong>{{ title }}</strong>
       <div class="scenario-card-text">
-        Как покупатель, я хочу приобрести кухню на заказ с доставкой и сборкой на дому
+        {{ description }}
       </div>
       <div class="scenario-card-progress">
         <v-row
@@ -32,13 +32,16 @@
       </div>
     </div>
   </div>
-
 </template>
-
 <script>
 //import gql from 'graphql-tag'
 
 export default {
+  props: [
+      'img',
+      'title',
+      'description'
+  ],
   setup() {
 
 
@@ -57,10 +60,6 @@ export default {
   background-color: #171717;
   width:326px;
   border-radius: 24px;
-}
-.scenario-card-img {
-  padding:16px ;
-
 }
 
 .scenario-card-img div{
