@@ -8,7 +8,7 @@
           </div>
           <div class="header"  align="left">
             <div class="header-title">
-              <h1 class="top-header">25 ключевых сценариев</h1>
+              <h1 class="top-header">22 ключевых сценария</h1>
               <h1>опыта &nbsp;<img src="@/assets/header-box.svg" /> покупки </h1>
               <h1>и <img src="@/assets/header-hands.svg" />  продажи на Авито</h1>
             </div>
@@ -24,7 +24,7 @@
           <div class="footer" align="center">
             <img src="@/assets/logo.svg"/>
             <div>
-              25 ключевых сценариев опыта покупки<br/> и продажи на Авито
+              22 ключевых сценария опыта покупки<br/> и продажи на Авито
             </div>
           </div>
         </section>
@@ -39,7 +39,7 @@ import ScenariosBlock from '@/components/ScenariosBlock'
 
 export default {
   created () {
-    document.title = "25 ключевых сценариев опыта  покупки и продажи на Авито";
+    document.title = "22 ключевых сценариев опыта  покупки и продажи на Авито";
   },
   components: {
     MainProgress,
@@ -111,12 +111,12 @@ export default {
  }
 
  .header-title h1 {
-   font-family: Aeroport-medium;
+   font-family: Aeroport;
    font-weight: 500;
    font-size: 110px;
    leading-trim: Cap height;
    line-height: 90%;
-   color: #FFFFFF;
+   letter-spacing: -4%;
  }
 
 .header-title h1 img{
