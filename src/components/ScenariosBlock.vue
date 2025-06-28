@@ -1,32 +1,38 @@
 <template>
   <FilterRow/>
   <hr />
-  <template v-for="category in scenariosCategory" :key="category.name">
-    <div class="scenarios-category-title">
-      <v-row justify="left">
-        <v-col cols="6"><h3>{{category.name}}&nbsp;&nbsp;<span>{{category.scenarios.length}}</span></h3></v-col>
-        <v-col cols="6">
-          <div class="scenarios-less-count">
-            Осталось {{  category.issues.completed }} проблем из {{  category.issues.all }}
+  <div v-if="loading" class="loading">Loading...</div>
+
+  <div v-if="error" class="error">{{ error }}</div>
+
+  <template v-if="result">
+    <div  v-for="category in result.getMainPageScenarios" :key="category.name">
+      <div class="scenarios-category-title">
+        <v-row justify="left">
+          <v-col cols="6"><h3>{{category.name}}&nbsp;&nbsp;<span>{{category.scenarios.length}}</span></h3></v-col>
+          <v-col cols="6">
+            <div class="scenarios-less-count">
+              Осталось {{  category.issues.completed }} проблем из {{  category.issues.all }}
+            </div>
+          </v-col>
+        </v-row>
+      </div>
+      <div align="left" class="scenarios-list">
+        <template v-for="scenario in category.scenarios" :key="scenario.img">
+          <div>
+            <CardBlock
+                class="cursor-pointer"
+                @click="openIssues(1)"
+                :img="scenario.img"
+                :title="scenario.title"
+                :description="scenario.description"
+            />
           </div>
-        </v-col>
-      </v-row>
+        </template>
+      </div>
+      <div style="clear: both"></div>
+      <hr class="scenario-category-separator"/>
     </div>
-    <div align="left" class="scenarios-list">
-      <template v-for="scenario in category.scenarios" :key="scenario.img">
-        <div>
-          <CardBlock
-              class="cursor-pointer"
-              @click="openIssues(1)"
-              :img="scenario.img"
-              :title="scenario.title"
-              :description="scenario.description"
-          />
-        </div>
-      </template>
-    </div>
-    <div style="clear: both"></div>
-    <hr class="scenario-category-separator"/>
   </template>
   <div class="scenarios-dialog">
     <IssuesDialog @interface="getChildInterface"/>
@@ -41,12 +47,20 @@ import IssuesDialog from '@/components/IssuesDialog';
 import { useQuery } from '@vue/apollo-composable'
 
 
-const scenariosQuery = gql`
-  query getMainPageScenarios {
-    scenariosCategory {
+const MainContent = gql`
+   query MainContent {
+    getMainPageScenarios {
       name
-      issues
-      scenarios
+      issues {
+        all
+        completed
+      }
+      scenarios {
+        key
+        img
+        title
+        description
+      }
     }
   }
 `;
@@ -57,10 +71,9 @@ export default {
     CardBlock,
     IssuesDialog
   },
-  setup() {
-    const { result, loading, error } = useQuery(scenariosQuery);
-    console.log(result)
-    //scenariosCategory
+   setup() {
+    const { result, loading, error} =  useQuery(MainContent);
+
     return {
       result,
       loading,
@@ -81,7 +94,7 @@ export default {
     // by the GraphQL query result
     posts: {
       // GraphQL query
-      query: scenariosQuery,
+      query: MainContent,
       // Will update the 'loading' attribute
       // +1 when a new query is loading
       // -1 when a query is completed
