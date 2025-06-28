@@ -112,7 +112,9 @@ export default {
 .dialog-close{
   padding: 24px;
 }
-
+.dialog-close img{
+  cursor: pointer;
+}
 .issues-dialog {
   width: 800px;
   background-color: #171717;
