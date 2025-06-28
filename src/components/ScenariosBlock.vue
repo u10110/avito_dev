@@ -26,6 +26,7 @@
                 :img="scenario.img"
                 :title="scenario.title"
                 :description="scenario.description"
+                :issues="scenario.issues"
             />
           </div>
         </template>
@@ -60,6 +61,10 @@ const MainContent = gql`
         img
         title
         description
+        issues {
+          all
+          completed
+        }
       }
     }
   }

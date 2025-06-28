@@ -29,7 +29,7 @@
             ></v-progress-linear>
           </v-col>
           <v-col align="left" class="scenario-card-progress-descr">
-            4 из 8 исправлено
+            {{issues.completed}} из {{issues.completed}} исправлено
           </v-col>
         </v-row>
       </div>
@@ -43,7 +43,8 @@ export default {
   props: [
       'img',
       'title',
-      'description'
+      'description',
+      'issues'
   ],
   setup() {
 
