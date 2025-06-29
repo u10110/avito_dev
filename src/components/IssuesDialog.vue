@@ -2,26 +2,35 @@
   <v-dialog
       v-model="issueModal"
       width="800"
+      scrollable="true"
   >
-    <div class="issues-dialog">
+    <div v-if="loading" class="loading">Loading...</div>
+
+    <div v-else-if="error" class="error">{{ error }}</div>
+
+    <div  v-else class="issues-dialog">
       <div class="dialog-close" align="right">
         <img src="@/assets/close-icon.svg" @click="issueModal = false" />
       </div>
       <div class="dialog-description">
         <v-row justify="left">
           <v-col cols="auto">
-            <v-btn rounded="xl" size="x-large" >Goods</v-btn>
+            <v-btn rounded="xl" size="x-large" >{{ category.name }}</v-btn>
           </v-col>
         </v-row>
-        <h1>Мебель на заказ</h1>
+        <h1>  {{ scenario.title }}</h1>
         <div class="scenario-description">
-          Как покупатель, я хочу приобрести кухню на заказ с доставкой и сборкой на дому.
+          {{ scenario.description }}
         </div>
         <div class="issues-dialog-progress">
           <v-row justify="left" class="status-filter-line">
             <v-col cols="6">
-              <span class="issues-dialog-progress-status">4 из 8 исправлено</span>&nbsp;
-              &nbsp;<span class="issues-dialog-progress-status-percents">50%</span>
+              <span class="issues-dialog-progress-status">
+                {{ scenario.issues.completed }} из
+                {{ scenario.issues.all }} исправлено</span>&nbsp;
+              &nbsp;<span class="issues-dialog-progress-status-percents">
+                  {{ Math.ceil(scenario.issues.all/100 * scenario.issues.completed) }}%
+               </span>
             </v-col>
             <v-col cols="6" align="right">
               <v-row justify="end" >
@@ -41,7 +50,7 @@
                   class="mb-6"
                   color="primary"
                   height="6"
-                  model-value="50"
+                  model-value="{{ Math.ceil(scenario.issues.all/100 * scenario.issues.completed) }}"
                   buffer-value="2"
                   rounded="pill"
               ></v-progress-linear>
@@ -49,7 +58,7 @@
           </v-row>
         </div>
       </div>
-      <DialogList/>
+      <DialogList :issues="result.getScenarioIssues" />
     </div>
   </v-dialog>
 </template>
@@ -57,6 +66,20 @@
 <script>
 import { ref } from 'vue'
 import DialogList from '@/components/Issues/DialogList';
+import gql from "graphql-tag";
+import {useQuery} from "@vue/apollo-composable";
+
+const DialogContent = gql`
+  query DialogContent ($Key: String) {
+    getScenarioIssues (ScenarioKey: $Key) {
+        label
+        jira
+        description
+        status
+        platforms
+    }
+  }
+`;
 
 export default {
   mounted() {
@@ -68,26 +91,47 @@ export default {
   },
   setup() {
     const issueModal = ref(null)
-    const onlyCompeted = false;
+    const category = ref(null)
+    const scenario = ref(null)
+    const onlyCompleted = false;
+    const result = ref(null)
+    const loading = ref(null)
+    const error = ref(null)
 
 
     return {
       issueModal,
-      onlyCompeted
+      category,
+      scenario,
+      onlyCompleted,
+      result,
+      loading,
+      error
     }
 
   },
   methods: {
-    openIssues(scenario_id) {
-      console.log(scenario_id)
+    openIssues(category, scenario) {
       this.issueModal = true
+      this.category = category
+      this.scenario = scenario
+
+      const { result, loading, error} =  useQuery(DialogContent,
+          {
+            Key: scenario.key,
+          });
+
+
+      this.result = result;
+      this.loading = loading;
+      this.error = error
     },
     /**
      * Emitting an interface with callable methods from outside
      */
     emitInterface() {
       this.$emit("interface", {
-        openIssues: (scenario_id) => this.openIssues(scenario_id)
+        openIssues: (category, scenario) => this.openIssues(category, scenario)
       });
     }
   },
@@ -119,6 +163,7 @@ export default {
   width: 800px;
   background-color: #171717;
   border-radius: 24px;
+  overflow-y:auto;
 }
 
 .dialog-description {

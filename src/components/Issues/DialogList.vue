@@ -1,6 +1,8 @@
 <template>
  <div class="dialog-list">
-   <DialogCard/>
+   <div v-for="issue in issues" :key="issue.id">
+     <DialogCard :issue="issue"/>
+   </div>
  </div>
 </template>
 
@@ -9,12 +11,13 @@
 import DialogCard from '@/components/Issues/DialogCard';
 
 export default {
+  props: [
+      'issues'
+  ],
   components: {
     DialogCard
   },
   setup() {
-
-
     // expose to template and other options API hooks
     return {
     }
@@ -22,13 +25,15 @@ export default {
   methods: {
 
   },
-  apollo: {
-  }
 }
 </script>
 
 <style>
 .dialog-list {
   padding: 12px  48px;
+}
+
+.dialog-list > div {
+   margin-top: 24px;
 }
 </style>

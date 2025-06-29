@@ -22,7 +22,7 @@
           <div>
             <CardBlock
                 class="cursor-pointer"
-                @click="openIssues(1)"
+                @click="openIssues({name: category.name}, scenario)"
                 :img="scenario.img"
                 :title="scenario.title"
                 :description="scenario.description"
@@ -86,8 +86,8 @@ export default {
     }
   },
   methods: {
-    openIssues(scenario_id) {
-      this.$options.childInterface.openIssues(scenario_id);
+    openIssues(category, scenario) {
+      this.$options.childInterface.openIssues(category, scenario);
     },
     getChildInterface(childInterface) {
       this.$options.childInterface = childInterface;
@@ -151,11 +151,6 @@ hr {
   float: left;
   margin-left: 24px;
   margin-top: 24px;
-}
-
-
-.scenarios-dialog{
-  position: absolute;
 }
 
 .scenario-category-separator{

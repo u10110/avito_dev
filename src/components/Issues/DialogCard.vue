@@ -2,16 +2,18 @@
   <div class="issue-card">
     <v-row  justify="left" >
       <v-col>
-          <div class="issue-title">Неточность или отсутствие фильтров по нужным параметрам</div>
-          <div class="issue-jira-link">Тикет в Jira:
-            <img  height="14" src="@/assets/link-variant.svg"> <a href="" >AL-3708</a></div>
+          <div class="issue-title">{{ issue.label }}</div>
+          <div class="issue-jira-link" v-if="issue.jira">
+            Тикет в Jira:
+            <img  height="14" src="@/assets/link-variant.svg">
+            <a href="" >
+              {{ issue.jira}}
+            </a>
+          </div>
       </v-col>
       <v-col>
         <div class="issue-text">
-          Сложно отфильтровать предложения: нельзя выбрать «доставка и сборка включены»,
-          «индивидуальный проект», «по готовым размерам» или «под ключ».
-
-          Приходится вручную просматривать множество неподходящих объявлений.
+          {{ issue.description }}
         </div>
       </v-col>
     </v-row>
@@ -22,35 +24,44 @@
             <div class="fletching">
               <img src="@/assets/arrow-steps/arrow-fletching-blue.svg" />
             </div>
-            <div class="shaft blue">В работе</div>
+            <div class="shaft blue">{{issue.status}}</div>
             <div class="arrowhead">
               <img src="@/assets/arrow-steps/arrowhead-blue.svg" />
             </div>
           </div>
-          <div class="second-arrow">
+          <div class="second-arrow" v-if="issue.platforms.length > 0">
             <div class="fletching">
               <img src="@/assets/arrow-steps/arrow-fletching.svg" />
             </div>
-            <div class="shaft">MAV</div>
-            <div class="steps-slash">
+            <div class="shaft">{{ issue.platforms[0] }}</div>
+            <div v-if="issue.platforms.length > 1" class="steps-slash" >
               <img src="@/assets/arrow-steps/step-slash-w-nxt.svg" />
             </div>
-            <div class="shaft">7</div>
-            <div class="steps-slash">
-              <img src="@/assets/arrow-steps/step-slash-w-nxt.svg" />
+            <div v-else class="end-fletching" >
+              <img src="@/assets/arrow-steps/step-slash.svg" />
             </div>
-            <div class="shaft">10</div>
-            <div class="end-fletching">
-              <img src="@/assets/arrow-steps/arrow-fletching.svg" />
-            </div>
+            <template v-for="(platform, index) in issue.platforms" :key="index">
+              <template v-if="index > 0">
+                <div class="shaft" >{{ platform}}</div>
+                <div v-if="index < issue.platforms.length - 1 " class="steps-slash">
+                  <img src="@/assets/arrow-steps/step-slash-w-nxt.svg" />
+                </div>
+                <div v-else lass="end-fletching" >
+                  <img src="@/assets/arrow-steps/arrow-end-fletching.svg" />
+                </div>
+              </template>
+
+            </template>
           </div>
           <div class="clear"></div>
         </div>
       </v-col>
       <v-col>
-        <div class="issue-images">
-          <a :href="require('@/assets/f6014173a1bdaf1a6073a70c35935be6f06f2bb4.png')" target="_blank" >
-            <img src="@/assets/f6014173a1bdaf1a6073a70c35935be6f06f2bb4.png" width="44" height="44">
+        <div class="issue-images" v-if="issue.link">
+          Скриншоты в:
+          <img  height="14" src="@/assets/link-variant.svg">
+          <a href="" >
+            {{ issue.link}}
           </a>
         </div>
       </v-col>
@@ -62,20 +73,9 @@
 
 
 export default {
-  components: {
-  },
-  setup() {
-
-
-    // expose to template and other options API hooks
-    return {
-    }
-  },
-  methods: {
-
-  },
-  apollo: {
-  },
+  props:[
+      'issue'
+  ],
 }
 </script>
 

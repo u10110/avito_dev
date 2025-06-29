@@ -29,7 +29,7 @@
             ></v-progress-linear>
           </v-col>
           <v-col align="left" class="scenario-card-progress-descr">
-            {{issues.completed}} из {{issues.completed}} исправлено
+            {{issues.completed}} из {{issues.all}} исправлено
           </v-col>
         </v-row>
       </div>
@@ -46,15 +46,6 @@ export default {
       'description',
       'issues'
   ],
-  setup() {
-
-
-    // expose to template and other options API hooks
-    return {
-    }
-  },
-  apollo: {
-  }
 }
 </script>
 
@@ -82,7 +73,7 @@ export default {
 }
 
 .scenario-card-body-text {
-  height: 206px;
+  min-height: 206px;
 }
 
 .scenario-card-body strong{
