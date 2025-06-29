@@ -1,27 +1,17 @@
 <template>
   <div class="filter-container">
-    <v-row justify="left">
-      <v-col cols="auto">
-        <v-btn rounded="xl" size="x-large"  tonal block>Goods <span>4</span></v-btn>
-      </v-col>
-      <v-col cols="auto">
-        <v-btn rounded="xl" size="x-large"  tonal block>Real Estate <span>4</span></v-btn>
-      </v-col>
-      <v-col cols="auto">
-        <v-btn rounded="xl" size="x-large"  tonal block>Jobs   <span>4</span></v-btn>
-      </v-col>
-      <v-col cols="auto">
-        <v-btn rounded="xl" size="x-large"  tonal block>Auto  <span>4</span> </v-btn>
-      </v-col>
-      <v-col cols="auto">
-        <v-btn rounded="xl" size="x-large"  tonal block>Services  <span>4</span></v-btn>
-      </v-col>
+    <div v-if="loading" class="loading">Loading...</div>
 
-      <v-col cols="auto">
-        <v-btn rounded="xl" size="x-large"  tonal block>MNZ/ADV/SX <span>4</span></v-btn>
-      </v-col>
-      <v-col cols="auto">
-        <v-btn rounded="xl" size="x-large"  tonal block>Private Users  <span>4</span></v-btn>
+    <div v-if="error" class="error">{{ error }}</div>
+
+    <v-row v-if="result" justify="left">
+      <v-col cols="auto" v-for="(category, index) in result.getCategories" :key="index">
+        <v-btn rounded="xl" size="x-large"  @click="filterScenarios(category.name)" tonal block >
+          {{ category.name}}
+          <span>
+            {{  category.scenariosCount }}
+          </span>
+        </v-btn>
       </v-col>
     </v-row>
   </div>
@@ -30,18 +20,41 @@
 
 
 <script>
-//import gql from 'graphql-tag'
+import gql from 'graphql-tag'
+import {useQuery} from "@vue/apollo-composable";
+
+
+const categoriesList = gql`
+   query categoriesList {
+    getCategories {
+      name
+      scenariosCount
+    }
+  }
+`;
+
 
 export default {
   setup() {
+    const { result, loading, error} =  useQuery(categoriesList);
 
-
-    // expose to template and other options API hooks
     return {
+      result,
+      loading,
+      error,
+    }
+  },
+  methods: {
+    filterScenarios(category) {
+      this.$emit('filterByCategory', category)
     }
   },
   apollo: {
-  }
+    categories: {
+      query: categoriesList,
+      loadingKey: 'loading',
+    },
+  },
 }
 </script>
 

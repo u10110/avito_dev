@@ -1,5 +1,5 @@
 <template>
-  <FilterRow/>
+  <FilterRow @filterByCategory="setCategoryFilter"/>
   <hr />
   <div v-if="loading" class="loading">Loading...</div>
 
@@ -46,11 +46,12 @@ import FilterRow from '@/components/Scenarios/FilterRow';
 import CardBlock from '@/components/Scenarios/CardBlock';
 import IssuesDialog from '@/components/IssuesDialog';
 import { useQuery } from '@vue/apollo-composable'
+import { ref } from 'vue'
 
 
 const MainContent = gql`
-   query MainContent {
-    getMainPageScenarios {
+   query MainContent($Category: String) {
+    getMainPageScenarios(CategoryLabel: $Category)  {
       name
       issues {
         all
@@ -74,15 +75,19 @@ export default {
   components: {
     FilterRow,
     CardBlock,
-    IssuesDialog
+    IssuesDialog,
   },
    setup() {
-    const { result, loading, error} =  useQuery(MainContent);
+    const categoryFilter = ref(null)
+    const { result, loading, error} =  useQuery(MainContent, {
+      Category: categoryFilter,
+    });
 
     return {
       result,
       loading,
-      error
+      error,
+      categoryFilter
     }
   },
   methods: {
@@ -92,17 +97,14 @@ export default {
     getChildInterface(childInterface) {
       this.$options.childInterface = childInterface;
     },
-
+    setCategoryFilter(category) {
+      this.categoryFilter = category;
+    }
   },
   apollo: {
-    // Local state 'posts' data will be updated
-    // by the GraphQL query result
-    posts: {
+    scenarios: {
       // GraphQL query
       query: MainContent,
-      // Will update the 'loading' attribute
-      // +1 when a new query is loading
-      // -1 when a query is completed
       loadingKey: 'loading',
     },
   },

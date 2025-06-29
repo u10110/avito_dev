@@ -60,8 +60,8 @@
         <div class="issue-images" v-if="issue.link">
           Скриншоты в:
           <img  height="14" src="@/assets/link-variant.svg">
-          <a href="" >
-            {{ issue.link}}
+          <a href="{{ issue.link}}" >
+              Boardmix
           </a>
         </div>
       </v-col>
@@ -112,6 +112,17 @@ export default {
 }
 
 .issue-jira-link {
+  font-family: 'Manrope-Medium';
+  font-weight: 500;
+  font-size: 12px;
+  leading-trim: Cap height;
+  line-height: 14px;
+  letter-spacing: 0%;
+  padding: 20px 0;
+  opacity: 0.5;
+}
+
+.issue-images a{
   font-family: 'Manrope-Medium';
   font-weight: 500;
   font-size: 12px;

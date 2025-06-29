@@ -8,7 +8,7 @@ import { provideApolloClient } from "@vue/apollo-composable";
 import { ApolloClient, createHttpLink, InMemoryCache} from '@apollo/client/core'
 
 const httpLink = createHttpLink({
-    uri: '/graphql',
+    uri: 'http://localhost:3020/',
 })
 // Cache implementation
 const cache = new InMemoryCache()
