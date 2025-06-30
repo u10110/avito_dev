@@ -50,8 +50,8 @@
                   class="mb-6"
                   color="primary"
                   height="6"
-                  model-value="{{ Math.ceil(scenario.issues.all/100 * scenario.issues.completed) }}"
-                  buffer-value="2"
+                  :model-value=scenario.issues.all
+                  :buffer-value=scenario.issues.completed
                   rounded="pill"
               ></v-progress-linear>
             </v-col>

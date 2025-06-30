@@ -18,14 +18,23 @@
             no-gutters
         >
           <v-col cols="3"  align="center" class="scenario-card-progress-small">
-            <v-progress-linear
+            <v-progress-linear v-if="issues.completed > 0"
                 bg-color="surface-variant"
                 class="mb-6"
                 color="primary"
                 height="10"
-                model-value="50"
-                buffer-value="2"
+                :model-value=issues.all
+                :buffer-value=issues.completed
                 rounded="pill"
+            ></v-progress-linear>
+            <v-progress-linear v-else
+                               bg-color="surface-variant"
+                               class="mb-6 no-completed"
+                               color="primary"
+                               height="10"
+                               model-value="10"
+                               buffer-value="2"
+                               rounded="pill"
             ></v-progress-linear>
           </v-col>
           <v-col align="left" class="scenario-card-progress-descr">
@@ -46,6 +55,12 @@ export default {
       'description',
       'issues'
   ],
+  setup() {
+    console.log()
+    return {
+
+    }
+  }
 }
 </script>
 
@@ -110,4 +125,9 @@ export default {
 .scenario-card-progress-small .bg-primary {
   background: linear-gradient(90deg, #468648 0%, #7ACD7C 100%) !important;
 }
+
+.scenario-card-progress-small .no-completed .bg-primary {
+  background: #F2416B !important;
+}
+
 </style>
