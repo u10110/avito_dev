@@ -6,12 +6,14 @@
 
     <v-row v-if="result" justify="left">
       <v-col cols="auto" v-for="(category, index) in result.getCategories" :key="index">
-        <v-btn rounded="xl" size="x-large"  @click="filterScenarios(category.name)" tonal block >
-          {{ category.name}}
-          <span>
-            {{  category.scenariosCount }}
-          </span>
-        </v-btn>
+        <v-btn-toggle v-model="toggle_exclusive">
+          <v-btn rounded="xl" size="x-large"  @click="filterScenarios(category.name)" tonal block  :value=category.name >
+            {{ category.name }}
+            <span>
+              {{  category.scenariosCount }}
+            </span>
+          </v-btn>
+        </v-btn-toggle>
       </v-col>
     </v-row>
   </div>
@@ -22,7 +24,7 @@
 <script>
 import gql from 'graphql-tag'
 import {useQuery} from "@vue/apollo-composable";
-
+import { ref } from 'vue'
 
 const categoriesList = gql`
    query categoriesList {
@@ -36,17 +38,32 @@ const categoriesList = gql`
 
 export default {
   setup() {
+    const selectedFilter = ref(null)
     const { result, loading, error} =  useQuery(categoriesList);
 
     return {
+      selectedFilter,
       result,
       loading,
       error,
     }
   },
+  data () {
+    return {
+      toggle_exclusive: 2
+    }
+  },
   methods: {
     filterScenarios(category) {
-      this.$emit('filterByCategory', category)
+
+      if( this.selectedFilter === category ) {
+        this.selectedFilter = null;
+        this.$emit('filterByCategory')
+      } else {
+        this.selectedFilter = category
+        this.$emit('filterByCategory', category)
+      }
+
     }
   },
   apollo: {

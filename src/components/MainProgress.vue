@@ -1,4 +1,8 @@
 <template>
+   <div v-if="loading" class="loading">Loading...</div>
+
+   <div v-else-if="error" class="error">{{ error }}</div>
+
    <div class="progress-block" >
      <h3>Наш прогресс</h3>
     <v-timeline align="start" side="end"  direction="horizontal" line-color="#292929">
@@ -71,25 +75,41 @@
           </div>
         </div>
       </v-timeline-item>
-      <div class="v-timeline--completed"></div>
+      <div class="v-timeline--completed" style="width:{{result}}"></div>
     </v-timeline>
 
    </div>
 </template>
 
 <script>
-//import gql from 'graphql-tag'
+import gql from 'graphql-tag'
+//import {useQuery} from "@vue/apollo-composable";
+//import { ref } from 'vue'
+
+const MainProgress = gql`
+   query MainProgress {
+    getMainProgress {
+      percent
+    }
+  }
+`;
 
 export default {
   setup() {
 
+    //const { result, loading, error} =  useQuery(MainProgress);
 
-    // expose to template and other options API hooks
     return {
+
     }
   },
   apollo: {
-  }
+    scenarios: {
+      // GraphQL query
+      query: MainProgress,
+      loadingKey: 'loading',
+    },
+  },
 }
 </script>
 
@@ -140,17 +160,20 @@ export default {
 
 
 .v-timeline--completed {
-  width: 16.7%;
+  width: 16.3%;
   height:10px;
   background: linear-gradient(90deg, #468648 0%, #7ACD7C 100%) !important;
   border-radius: 5px;
   position: absolute;
-  margin-top: 23px;
+  margin-top: 22px;
 }
 
 .progress-block .v-icon {
   color: #FFFFFF !important;
 }
 
+.v-timeline .v-timeline-divider__dot {
+  background: #ffffff;
+}
 
 </style>
