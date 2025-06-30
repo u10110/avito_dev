@@ -21,12 +21,32 @@
       <v-col>
         <div class="issue-title-arrow-steps">
           <div class="first-arrow">
-            <div class="fletching">
-              <img src="@/assets/arrow-steps/arrow-fletching-blue.svg" />
+            <div v-if="issue.status.indexOf('В работе') > -1">
+              <div class="fletching">
+                <img src="@/assets/arrow-steps/arrow-fletching-purple.svg" />
+              </div>
+              <div class="shaft purple">{{issue.status}}</div>
+              <div class="arrowhead">
+                <img src="@/assets/arrow-steps/arrowhead-purple.svg" />
+              </div>
             </div>
-            <div class="shaft blue">{{issue.status}}</div>
-            <div class="arrowhead">
-              <img src="@/assets/arrow-steps/arrowhead-blue.svg" />
+            <div  v-else-if="issue.status.indexOf('Исправлено') > -1" >
+              <div class="fletching">
+                <img src="@/assets/arrow-steps/arrow-fletching-green.svg" />
+              </div>
+              <div class="shaft green">{{issue.status}}</div>
+              <div class="arrowhead">
+                <img src="@/assets/arrow-steps/arrowhead-green.svg" />
+              </div>
+            </div>
+            <div  v-else >
+              <div class="fletching">
+                <img src="@/assets/arrow-steps/arrow-fletching-blue.svg" />
+              </div>
+              <div class="shaft blue">{{issue.status}}</div>
+              <div class="arrowhead">
+                <img src="@/assets/arrow-steps/arrowhead-blue.svg" />
+              </div>
             </div>
           </div>
           <div class="second-arrow" v-if="issue?.platforms?.length > 0">
