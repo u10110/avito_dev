@@ -29,7 +29,7 @@
                 {{ scenario.issues.completed }} из
                 {{ scenario.issues.all }} исправлено</span>&nbsp;
               &nbsp;<span class="issues-dialog-progress-status-percents">
-                  {{ Math.ceil(scenario.issues.all/100 * scenario.issues.completed) }}%
+                  {{ scenario.issues.percent }}%
                </span>
             </v-col>
             <v-col cols="6" align="right">
@@ -50,8 +50,8 @@
                   class="mb-6"
                   color="primary"
                   height="6"
-                  :model-value=scenario.issues.all
-                  :buffer-value=scenario.issues.completed
+                  model-value="{{ Math.ceil((100 * scenario.issues.completed) /  scenario.issues.all}}"
+                  buffer-value="2"
                   rounded="pill"
               ></v-progress-linear>
             </v-col>

@@ -23,8 +23,7 @@
                 class="mb-6"
                 color="primary"
                 height="10"
-                :model-value=issues.all
-                :buffer-value=issues.completed
+                :model-value=issues.percent
                 rounded="pill"
             ></v-progress-linear>
             <v-progress-linear v-else
@@ -56,7 +55,6 @@ export default {
       'issues'
   ],
   setup() {
-    console.log()
     return {
 
     }

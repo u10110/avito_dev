@@ -56,6 +56,7 @@ const MainContent = gql`
       issues {
         all
         completed
+        percent
       }
       scenarios {
         key
@@ -65,6 +66,7 @@ const MainContent = gql`
         issues {
           all
           completed
+          percent
         }
       }
     }
