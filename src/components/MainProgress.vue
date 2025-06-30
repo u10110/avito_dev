@@ -3,7 +3,7 @@
 
    <div v-else-if="error" class="error">{{ error }}</div>
 
-   <div class="progress-block" >
+   <div v-else-if="result" class="progress-block" >
      <h3>Наш прогресс</h3>
     <v-timeline align="start" side="end"  direction="horizontal" line-color="#292929">
       <v-timeline-item
@@ -75,7 +75,7 @@
           </div>
         </div>
       </v-timeline-item>
-      <div class="v-timeline--completed" style="width:{{result}}"></div>
+      <div class="v-timeline--completed" :style="{ width: result.getMainProgress.completed + '%'}" ></div>
     </v-timeline>
 
    </div>
@@ -83,12 +83,13 @@
 
 <script>
 import gql from 'graphql-tag'
-//import {useQuery} from "@vue/apollo-composable";
-//import { ref } from 'vue'
+import {useQuery} from "@vue/apollo-composable";
 
 const MainProgress = gql`
    query MainProgress {
     getMainProgress {
+      all
+      completed
       percent
     }
   }
@@ -96,11 +97,10 @@ const MainProgress = gql`
 
 export default {
   setup() {
-
-    //const { result, loading, error} =  useQuery(MainProgress);
+    const { result, loading, error} = useQuery(MainProgress);
 
     return {
-
+      result, loading, error
     }
   },
   apollo: {
@@ -160,7 +160,6 @@ export default {
 
 
 .v-timeline--completed {
-  width: 16.3%;
   height:10px;
   background: linear-gradient(90deg, #468648 0%, #7ACD7C 100%) !important;
   border-radius: 5px;

@@ -29,7 +29,7 @@
               <img src="@/assets/arrow-steps/arrowhead-blue.svg" />
             </div>
           </div>
-          <div class="second-arrow" v-if="issue.platforms.length > 0">
+          <div class="second-arrow" v-if="issue?.platforms?.length > 0">
             <div class="fletching">
               <img src="@/assets/arrow-steps/arrow-fletching.svg" />
             </div>
@@ -37,7 +37,7 @@
             <div v-if="issue.platforms.length > 1" class="steps-slash" >
               <img src="@/assets/arrow-steps/step-slash-w-nxt.svg" />
             </div>
-            <div v-else class="end-fletching" >
+            <div v-else >
               <img src="@/assets/arrow-steps/step-slash.svg" />
             </div>
             <template v-for="(platform, index) in issue.platforms" :key="index">
@@ -46,7 +46,7 @@
                 <div v-if="index < issue.platforms.length - 1 " class="steps-slash">
                   <img src="@/assets/arrow-steps/step-slash-w-nxt.svg" />
                 </div>
-                <div v-else lass="end-fletching" >
+                <div v-else  >
                   <img src="@/assets/arrow-steps/arrow-end-fletching.svg" />
                 </div>
               </template>
@@ -170,16 +170,6 @@ export default {
 
 }
 
-.issue-title-arrow-steps  .end-fletching{
-  width:11px;
-}
-
-.issue-title-arrow-steps  .end-fletching img{
-  -webkit-transform: scale(-1, -1);
-  -moz-transform: scale(-1, -1);
-  -o-transform: scale(-1, -1);
-  transform: scale(-1, -1);
-}
 
 .issue-title-arrow-steps  .blue {
   background-color: #00AAFF;
