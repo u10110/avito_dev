@@ -4,11 +4,8 @@
       width="800"
       scrollable="true"
   >
-    <div v-if="loading" class="loading">Loading...</div>
 
-    <div v-else-if="error" class="error">{{ error }}</div>
-
-    <div  v-else class="issues-dialog">
+    <div  class="issues-dialog">
       <div class="dialog-close" align="right">
         <img src="@/assets/close-icon.svg" @click="issueModal = false" />
       </div>
@@ -37,7 +34,10 @@
                 <span class="issues-dialog-swith-label">Только исправленные</span>&nbsp;&nbsp;
                   <v-switch
                       hide-details
-                      v-model="onlyCompeted">
+                      color="success"
+                      v-model="onlyCompleted"
+                      @change="loadIssues(category, scenario)"
+                  >
                   </v-switch>
 
               </v-row>
@@ -58,7 +58,9 @@
           </v-row>
         </div>
       </div>
-      <DialogList :issues="result.getScenarioIssues" />
+      <div v-if="loading" class="loading">Loading...</div>
+      <div v-else-if="error" class="error">{{ error }}</div>
+      <DialogList v-else-if="result" :issues="result.getScenarioIssues" />
     </div>
   </v-dialog>
 </template>
@@ -70,8 +72,8 @@ import gql from "graphql-tag";
 import {useQuery} from "@vue/apollo-composable";
 
 const DialogContent = gql`
-  query DialogContent ($Key: String) {
-    getScenarioIssues (ScenarioKey: $Key) {
+  query ExampleQuery($Key: String!, $Completed: Boolean) {
+    getScenarioIssues(ScenarioKey: $Key, onlyCompleted: $Completed) {
         label
         jira
         description
@@ -89,37 +91,36 @@ export default {
   components: {
     DialogList
   },
+  data() {
+    return {
+      category: null,
+      scenario: null,
+      result: null,
+      loading: null,
+      error: null,
+    }
+  },
   setup() {
     const issueModal = ref(null)
-    const category = ref(null)
-    const scenario = ref(null)
-    const onlyCompleted = false;
-    const result = ref(null)
-    const loading = ref(null)
-    const error = ref(null)
-
+    const onlyCompleted =  ref(false);
 
     return {
       issueModal,
-      category,
-      scenario,
       onlyCompleted,
-      result,
-      loading,
-      error
     }
 
   },
   methods: {
-    openIssues(category, scenario) {
+    loadIssues(category, scenario) {
       this.issueModal = true
       this.category = category
       this.scenario = scenario
-
+      console.log(this.onlyCompleted)
       const { result, loading, error} =  useQuery(DialogContent,
-          {
-            Key: scenario.key,
-          });
+        {
+          Key: scenario.key,
+          Completed: this.onlyCompleted
+        });
 
 
       this.result = result;
@@ -131,12 +132,17 @@ export default {
      */
     emitInterface() {
       this.$emit("interface", {
-        openIssues: (category, scenario) => this.openIssues(category, scenario)
+        openIssues: (category, scenario) => this.loadIssues(category, scenario)
       });
     }
   },
   apollo: {
-  }
+    scenarios: {
+      // GraphQL query
+      query: DialogContent,
+      loadingKey: 'loading',
+    },
+  },
 }
 </script>
 
