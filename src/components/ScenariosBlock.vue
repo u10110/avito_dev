@@ -1,9 +1,9 @@
 <template>
   <FilterRow @filterByCategory="setCategoryFilter"/>
   <hr />
-  <div v-if="loading" class="loading">Loading...</div>
+  <div v-if="loading" class="loading" align="center" >Loading...</div>
 
-  <div v-if="error" class="error">{{ error }}</div>
+  <div v-if="error" class="error" align="center" >{{ error }}</div>
 
   <template v-if="result">
     <div  v-for="category in result.getMainPageScenarios" :key="category.name">
@@ -94,7 +94,11 @@ export default {
   },
   methods: {
     openIssues(category, scenario) {
-      this.$options.childInterface.openIssues(category, scenario);
+
+      this.$options.childInterface.openIssues({
+        ...category,
+        name: category.name.replace( /[^A-z\sА-я\\/]/ig, '')
+      }, scenario);
     },
     getChildInterface(childInterface) {
       this.$options.childInterface = childInterface;

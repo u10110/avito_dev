@@ -50,7 +50,7 @@
                   class="mb-6"
                   color="primary"
                   height="6"
-                  model-value="{{ Math.ceil((100 * scenario.issues.completed) /  scenario.issues.all}}"
+                  :model-value="scenario.issues.percent"
                   buffer-value="2"
                   rounded="pill"
               ></v-progress-linear>
@@ -58,7 +58,7 @@
           </v-row>
         </div>
       </div>
-      <div v-if="loading" class="loading">Loading...</div>
+      <div v-if="loading" class="loading" align="center">Loading...</div>
       <div v-else-if="error" class="error">{{ error }}</div>
       <DialogList v-else-if="result" :issues="result.getScenarioIssues" />
     </div>
@@ -115,7 +115,7 @@ export default {
       this.issueModal = true
       this.category = category
       this.scenario = scenario
-      console.log(this.onlyCompleted)
+
       const { result, loading, error} =  useQuery(DialogContent,
         {
           Key: scenario.key,

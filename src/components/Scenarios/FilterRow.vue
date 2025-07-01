@@ -1,8 +1,8 @@
 <template>
   <div class="filter-container">
-    <div v-if="loading" class="loading">Loading...</div>
+    <div v-if="loading" class="loading" align="center">Loading...</div>
 
-    <div v-if="error" class="error">{{ error }}</div>
+    <div v-if="error" class="error" align="center" >{{ error }}</div>
 
     <v-row v-if="result" justify="left">
       <v-col cols="auto" v-for="(category, index) in result.getCategories" :key="index">
