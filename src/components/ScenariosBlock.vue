@@ -156,16 +156,22 @@ hr {
 
 .scenarios-list {
   padding: 0 8px;
+  display:  flex;
+  align-items: stretch ;
+  flex-direction: row ;
+  flex-wrap: wrap;
 }
 
 .scenarios-list > div {
-  float: left;
+  display:  flex;
   margin-left: 24px;
   margin-top: 24px;
 }
 
 .scenario-category-separator{
   width: 1352px;
+  color: #FFFFFF;
+  opacity: 0.2;
   margin: 110px 0 0px
 }
 

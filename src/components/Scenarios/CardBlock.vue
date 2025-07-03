@@ -20,7 +20,6 @@
           <v-col cols="3"  align="center" class="scenario-card-progress-small">
             <v-progress-linear v-if="issues.completed > 0"
                 bg-color="surface-variant"
-                class="mb-6"
                 color="primary"
                 height="10"
                 :model-value=issues.percent
@@ -28,7 +27,7 @@
             ></v-progress-linear>
             <v-progress-linear v-else
                                bg-color="surface-variant"
-                               class="mb-6 no-completed"
+                               class="no-completed"
                                color="primary"
                                height="10"
                                model-value="10"
@@ -67,22 +66,25 @@ export default {
 .scenario-card {
   background-color: #171717;
   width:326px;
+
   border-radius: 24px;
 }
 
-.scenario-card-img div{
+.scenario-card-img{
   width:326px;
   height:326px;
-  border-radius: 1000px;
-  background-color: #292929;
+  border-bottom:1px solid #323232;
 }
 
 
 .scenario-card-body {
   padding: 20px;
   width:326px;
-  height: 262px;
+  height: calc(100% - 326px);
   color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 
 .scenario-card-body-text {
@@ -105,6 +107,10 @@ export default {
   font-size: 15px;
   line-height: 20px;
   letter-spacing: 0%;
+}
+
+.scenario-card-progress {
+  margin-top: 36px;
 }
 
 .scenario-card-progress-descr {

@@ -112,7 +112,7 @@ export default {
 
  .header-title h1 {
    font-family: Aeroport;
-   font-weight: 500;
+   font-weight: 600;
    font-size: 110px;
    leading-trim: Cap height;
    line-height: 90%;
