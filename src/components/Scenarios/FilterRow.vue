@@ -1,10 +1,10 @@
 <template>
-  <div class="filter-container">
+  <div class="filter-container"  :sticky="sticky" >
     <div v-if="loading" class="loading" align="center">Loading...</div>
 
     <div v-if="error" class="error" align="center" >{{ error }}</div>
 
-    <v-row v-if="result" justify="left">
+    <v-row v-if="result" justify="left" >
       <v-col cols="auto" v-for="(category, index) in result.getCategories" :key="index">
         <v-btn-toggle v-model="toggle_exclusive">
           <v-btn rounded="xl" size="x-large"  @click="filterScenarios(category.name)" tonal block  :value=category.name >
@@ -77,7 +77,13 @@ export default {
 
 <style>
 .filter-container{
-  padding: 85px  0 25px 35px;
+  padding: 25px 65px 25px 45px;
+  position: sticky;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  background-color: black;
+  border-bottom: 1px solid #292929;
 }
 
 .filter-container .v-btn__content {
@@ -101,5 +107,21 @@ export default {
   height: 64px;
   border-radius: 32px !important;
 }
+
+.filter-container .v-btn.v-btn--active {
+  background-color: #FFFFFF;
+
+}
+
+.filter-container .v-btn.v-btn--active .v-btn__content {
+  color: #000;
+
+}
+
+.filter-container .v-btn-group--density-default.v-btn-group{
+  height: 64px;
+}
+
+
 
 </style>

@@ -1,12 +1,12 @@
 <template>
   <FilterRow @filterByCategory="setCategoryFilter"/>
-  <hr />
+ 
   <div v-if="loading" class="loading" align="center" >Loading...</div>
 
   <div v-if="error" class="error" align="center" >{{ error }}</div>
 
   <template v-if="result">
-    <div  v-for="category in result.getMainPageScenarios" :key="category.name">
+    <div  v-for="category in result.getMainPageScenarios" :key="category.name" :id="category.name.replace( /[^A-zА-я]/ig, '').trim()">
       <div class="scenarios-category-title">
         <v-row justify="left">
           <v-col cols="6"><h3>{{category.name}}&nbsp;&nbsp;<span>{{category.scenarios.length}}</span></h3></v-col>
@@ -46,7 +46,8 @@ import FilterRow from '@/components/Scenarios/FilterRow';
 import CardBlock from '@/components/Scenarios/CardBlock';
 import IssuesDialog from '@/components/IssuesDialog';
 import { useQuery } from '@vue/apollo-composable'
-import { ref } from 'vue'
+
+import { useGoTo } from 'vuetify';
 
 
 const MainContent = gql`
@@ -80,16 +81,15 @@ export default {
     IssuesDialog,
   },
    setup() {
-    const categoryFilter = ref(null)
-    const { result, loading, error} =  useQuery(MainContent, {
-      Category: categoryFilter,
-    });
+
+    const { result, loading, error} =  useQuery(MainContent);
+    const goTo = useGoTo()
 
     return {
       result,
       loading,
       error,
-      categoryFilter
+      goTo
     }
   },
   methods: {
@@ -104,7 +104,9 @@ export default {
       this.$options.childInterface = childInterface;
     },
     setCategoryFilter(category) {
-      this.categoryFilter = category;
+      
+      console.log(category);
+      this.goTo( '#' + category.replace( /[^A-zА-я]/ig, '').trim())
     }
   },
   apollo: {
