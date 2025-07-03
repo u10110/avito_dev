@@ -1,6 +1,6 @@
 <template>
   <FilterRow @filterByCategory="setCategoryFilter"/>
- 
+  <section class="page">
   <div v-if="loading" class="loading" align="center" >Loading...</div>
 
   <div v-if="error" class="error" align="center" >{{ error }}</div>
@@ -35,6 +35,7 @@
       <hr class="scenario-category-separator"/>
     </div>
   </template>
+</section>
   <div class="scenarios-dialog">
     <IssuesDialog @interface="getChildInterface"/>
   </div>

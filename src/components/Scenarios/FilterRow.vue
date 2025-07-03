@@ -1,22 +1,27 @@
 <template>
-  <div class="filter-container"  :sticky="sticky" >
-    <div v-if="loading" class="loading" align="center">Loading...</div>
+  <div class="filter-container-wrapper">
+    <section class="page" >
+      <div class="filter-container"  :sticky="sticky" >
+        <div v-if="loading" class="loading" align="center">Loading...</div>
 
-    <div v-if="error" class="error" align="center" >{{ error }}</div>
+        <div v-if="error" class="error" align="center" >{{ error }}</div>
 
-    <v-row v-if="result" justify="left" >
-      <v-col cols="auto" v-for="(category, index) in result.getCategories" :key="index">
-        <v-btn-toggle v-model="toggle_exclusive">
-          <v-btn rounded="xl" size="x-large"  @click="filterScenarios(category.name)" tonal block  :value=category.name >
-            {{ category.name }}
-            <span>
-              {{  category.scenariosCount }}
-            </span>
-          </v-btn>
-        </v-btn-toggle>
-      </v-col>
-    </v-row>
+        <v-row v-if="result" justify="left" >
+          <v-col cols="auto" v-for="(category, index) in result.getCategories" :key="index">
+            <v-btn-toggle v-model="toggle_exclusive">
+              <v-btn rounded="xl" size="x-large"  @click="filterScenarios(category.name)" tonal block  :value=category.name >
+                {{ category.name }}
+                <span>
+                  {{  category.scenariosCount }}
+                </span>
+              </v-btn>
+            </v-btn-toggle>
+          </v-col>
+        </v-row>
+      </div>
+    </section>
   </div>
+ 
 </template>
 
 
@@ -76,14 +81,17 @@ export default {
 </script>
 
 <style>
-.filter-container{
-  padding: 25px 65px 25px 45px;
+.filter-container-wrapper {
   position: sticky;
   width: 100%;
   top: 0;
   z-index: 1000;
   background-color: black;
   border-bottom: 1px solid #292929;
+}
+.filter-container {
+  padding: 25px 65px 25px 45px;
+
 }
 
 .filter-container .v-btn__content {

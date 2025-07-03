@@ -20,6 +20,7 @@
             </div>
           </div>
           <MainProgress/>
+          </section>
           <ScenariosBlock/>
           <div class="footer" align="center">
             <img src="@/assets/logo.svg"/>
@@ -27,7 +28,6 @@
               22 ключевых сценария опыта покупки<br/> и продажи на Авито
             </div>
           </div>
-        </section>
       </div>
     </div>
   </main>
