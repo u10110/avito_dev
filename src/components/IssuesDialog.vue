@@ -79,6 +79,8 @@ const DialogContent = gql`
         description
         status
         platforms
+        link
+        photo
     }
   }
 `;
