@@ -12,10 +12,7 @@
       >
         <div class="d-flex">
           <div>
-            <strong>Старт</strong>
-            <div class="text-caption mb-2">
-              Q2'25
-            </div>
+            <strong>0%</strong>
           </div>
         </div>
       </v-timeline-item>
@@ -26,10 +23,7 @@
       >
         <div class="d-flex">
           <div>
-            <strong>15 проблем</strong>
-            <div class="text-caption mb-2">
-              Q3'25
-            </div>
+            <strong>25%</strong>
           </div>
         </div>
       </v-timeline-item>
@@ -40,10 +34,7 @@
       >
         <div class="d-flex">
           <div>
-            <strong>35 проблем</strong>
-            <div class="text-caption mb-2">
-              Q4'25
-            </div>
+            <strong>50%</strong>
           </div>
         </div>
       </v-timeline-item>
@@ -54,10 +45,7 @@
       >
         <div class="d-flex">
           <div>
-            <strong>55 проблем</strong>
-            <div class="text-caption mb-2">
-              Q1'26
-            </div>
+            <strong>75%</strong>
           </div>
         </div>
       </v-timeline-item>
@@ -68,10 +56,7 @@
       >
         <div class="d-flex">
           <div>
-            <strong>75+ проблем</strong>
-            <div class="text-caption mb-2">
-              Q2’26
-            </div>
+            <strong>100% исправлено</strong>
           </div>
         </div>
       </v-timeline-item>

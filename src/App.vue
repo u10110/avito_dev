@@ -8,7 +8,7 @@
           </div>
           <div class="header"  align="left">
             <div class="header-title">
-              <h1 class="top-header">22 ключевых сценария</h1>
+              <h1 class="top-header">20 ключевых сценария</h1>
               <h1>опыта &nbsp;<img src="@/assets/header-box.svg" /> покупки </h1>
               <h1>и <img src="@/assets/header-hands.svg" />  продажи на Авито</h1>
             </div>
@@ -25,7 +25,7 @@
           <div class="footer" align="center">
             <img src="@/assets/logo.svg"/>
             <div>
-              22 ключевых сценария опыта покупки<br/> и продажи на Авито
+              20 ключевых сценария опыта покупки<br/> и продажи на Авито
             </div>
           </div>
       </div>

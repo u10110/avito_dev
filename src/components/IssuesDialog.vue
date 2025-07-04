@@ -12,7 +12,7 @@
       <div class="dialog-description">
         <v-row justify="left">
           <v-col cols="auto">
-            <v-btn rounded="xl" size="x-large" >{{ category.name }}</v-btn>
+            <div class="category-badge">{{ category.name }}</div>
           </v-col>
         </v-row>
         <h1>  {{ scenario.title }}</h1>
@@ -147,6 +147,18 @@ export default {
 </script>
 
 <style>
+.category-badge {
+  font-family: 'Manrope-Medium';
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0%;
+  padding:  12px 16px;
+  background-color: #292929;
+  border-radius: 24px;
+  height: 44px;
+  min-width: 81px;
+}
 .v-overlay{
   backdrop-filter: blur(5px);
 }
@@ -181,6 +193,10 @@ export default {
   background-color: #292929;
   height: 64px;
   border-radius: 32px !important;
+}
+
+.dialog-description .v-btn:hover {
+  background-color: #292929;
 }
 
 .dialog-description .v-btn__content {
