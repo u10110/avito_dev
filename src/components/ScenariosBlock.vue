@@ -5,34 +5,36 @@
 
   <div v-if="error" class="error" align="center" >{{ error }}</div>
 
-  <template v-if="result">
-    <div  v-for="category in result.getMainPageScenarios" :key="category.name" :id="category.name.replace( /[^A-zА-я]/ig, '').trim()">
-      <div class="scenarios-category-title">
-        <v-row justify="left">
-          <v-col cols="6"><h3>{{category.name}}&nbsp;&nbsp;<span>{{category.scenarios.length}}</span></h3></v-col>
-          <v-col cols="6">
-            <div class="scenarios-less-count">
-              Осталось {{  category.issues.completed }} проблем из {{  category.issues.all }}
+  <template v-if="result" >
+    <div id="scenarios-scroll-container">
+      <div  v-for="category in result.getMainPageScenarios" :key="category.name" :id="category.name.replace(/[^A-zА-я]/ig, '').trim()">
+        <div class="scenarios-category-title">
+          <v-row justify="left">
+            <v-col cols="6"><h3>{{category.name}}&nbsp;&nbsp;<span>{{category.scenarios.length}}</span></h3></v-col>
+            <v-col cols="6">
+              <div class="scenarios-less-count">
+                Осталось {{  category.issues.completed }} проблем из {{  category.issues.all }}
+              </div>
+            </v-col>
+          </v-row>
+        </div>
+        <div align="left" class="scenarios-list">
+          <template v-for="scenario in category.scenarios" :key="scenario.img">
+            <div>
+              <CardBlock
+                  class="cursor-pointer"
+                  @click="openIssues({name: category.name}, scenario)"
+                  :img="scenario.img"
+                  :title="scenario.title"
+                  :description="scenario.description"
+                  :issues="scenario.issues"
+              />
             </div>
-          </v-col>
-        </v-row>
+          </template>
+        </div>
+        <div style="clear: both"></div>
+        <hr class="scenario-category-separator"/>
       </div>
-      <div align="left" class="scenarios-list">
-        <template v-for="scenario in category.scenarios" :key="scenario.img">
-          <div>
-            <CardBlock
-                class="cursor-pointer"
-                @click="openIssues({name: category.name}, scenario)"
-                :img="scenario.img"
-                :title="scenario.title"
-                :description="scenario.description"
-                :issues="scenario.issues"
-            />
-          </div>
-        </template>
-      </div>
-      <div style="clear: both"></div>
-      <hr class="scenario-category-separator"/>
     </div>
   </template>
 </section>
@@ -48,7 +50,7 @@ import CardBlock from '@/components/Scenarios/CardBlock';
 import IssuesDialog from '@/components/IssuesDialog';
 import { useQuery } from '@vue/apollo-composable'
 
-import { useGoTo } from 'vuetify';
+import * as VueScrollTo from 'vue-scrollto';
 
 
 const MainContent = gql`
@@ -84,13 +86,11 @@ export default {
    setup() {
 
     const { result, loading, error} =  useQuery(MainContent);
-    const goTo = useGoTo()
 
     return {
       result,
       loading,
-      error,
-      goTo
+      error
     }
   },
   methods: {
@@ -98,16 +98,27 @@ export default {
 
       this.$options.childInterface.openIssues({
         ...category,
-        name: category.name.replace( /[^A-z\sА-я\\/]/ig, '')
+        name: category.name.replace( /[^A-zА-я]/ig, '')
       }, scenario);
     },
     getChildInterface(childInterface) {
       this.$options.childInterface = childInterface;
     },
     setCategoryFilter(category) {
-      
-      console.log(category);
-      this.goTo( '#' + category.replace( /[^A-zА-я]/ig, '').trim())
+      const options = {
+          container: 'body',
+          easing: 'ease-in',
+          lazy: false,
+          offset: -60,
+          force: true,
+          cancelable: true,
+          x: false,
+          y: true
+      }
+      if(category) {
+        console.log(category)
+        VueScrollTo.scrollTo('#' + category.replace( /[^A-zА-я]/ig, '').trim(), 500, options)
+      }
     }
   },
   apollo: {
