@@ -122,18 +122,10 @@ export default {
   }
 
 
-  .top-header {
-    font-family: Aeroport;
-    font-weight: 500;
-    font-size: 110px;
-    leading-trim: Cap height;
-    line-height: 90%;
-    background: linear-gradient(90deg, #468648 0%, #7ACD7C 55.6%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
 
+  .top-header {
+    font-size: 110px;
+  }
 
  .header-text {
    font-size: 32px;
@@ -153,12 +145,30 @@ export default {
     letter-spacing: -4%;
   }
 
+  .header-title img {
+   height: 0.8em;
+  }
+
+  .top-header {
+    font-size: 3em;
+  }
+
   .header-text {
-   font-size: 2em;
+   font-size: 1em;
  }
 
 }
 
+.top-header {
+    font-family: Aeroport;
+    font-weight: 600;
+    leading-trim: Cap height;
+    line-height: 90%;
+    background: linear-gradient(90deg, #468648 0%, #7ACD7C 55.6%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 
 .header-title h1 img{
   vertical-align:middle;

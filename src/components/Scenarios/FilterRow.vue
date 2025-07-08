@@ -81,8 +81,12 @@ export default {
 </script>
 
 <style>
+@media screen and (width >= 900px) {
+  .filter-container-wrapper {
+    position: sticky;
+  }
+}
 .filter-container-wrapper {
-  position: sticky;
   width: 100%;
   top: 0;
   z-index: 1000;
