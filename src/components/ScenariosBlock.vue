@@ -5,34 +5,36 @@
 
   <div v-if="error" class="error" align="center" >{{ error }}</div>
 
-  <template v-if="result">
-    <div  v-for="category in result.getMainPageScenarios" :key="category.name" :id="category.name.replace( /[^A-zА-я]/ig, '').trim()">
-      <div class="scenarios-category-title">
-        <v-row justify="left">
-          <v-col cols="6"><h3>{{category.name}}&nbsp;&nbsp;<span>{{category.scenarios.length}}</span></h3></v-col>
-          <v-col cols="6">
-            <div class="scenarios-less-count">
-              Осталось {{  category.issues.completed }} проблем из {{  category.issues.all }}
+  <template v-if="result" >
+    <div id="scenarios-scroll-container">
+      <div  v-for="category in result.getMainPageScenarios" :key="category.name" :id="category.name.replace(/[^A-zА-я]/ig, '').trim()">
+        <div class="scenarios-category-title">
+          <v-row justify="left">
+            <v-col cols="6"><h3>{{category.name}}&nbsp;&nbsp;<span>{{category.scenarios.length}}</span></h3></v-col>
+            <v-col cols="6">
+              <div class="scenarios-less-count">
+                Осталось {{  category.issues.completed }} проблем из {{  category.issues.all }}
+              </div>
+            </v-col>
+          </v-row>
+        </div>
+        <div align="left" class="scenarios-list">
+          <template v-for="scenario in category.scenarios" :key="scenario.img">
+            <div>
+              <CardBlock
+                  class="cursor-pointer"
+                  @click="openIssues({name: category.name}, scenario)"
+                  :img="scenario.img"
+                  :title="scenario.title"
+                  :description="scenario.description"
+                  :issues="scenario.issues"
+              />
             </div>
-          </v-col>
-        </v-row>
+          </template>
+        </div>
+        <div style="clear: both"></div>
+        <hr class="scenario-category-separator"/>
       </div>
-      <div align="left" class="scenarios-list">
-        <template v-for="scenario in category.scenarios" :key="scenario.img">
-          <div>
-            <CardBlock
-                class="cursor-pointer"
-                @click="openIssues({name: category.name}, scenario)"
-                :img="scenario.img"
-                :title="scenario.title"
-                :description="scenario.description"
-                :issues="scenario.issues"
-            />
-          </div>
-        </template>
-      </div>
-      <div style="clear: both"></div>
-      <hr class="scenario-category-separator"/>
     </div>
   </template>
 </section>
@@ -98,7 +100,7 @@ export default {
 
       this.$options.childInterface.openIssues({
         ...category,
-        name: category.name.replace( /[^A-z\sА-я\\/]/ig, '')
+        name: category.name.replace( /[^A-zА-я]/ig, '')
       }, scenario);
     },
     getChildInterface(childInterface) {
@@ -106,8 +108,13 @@ export default {
     },
     setCategoryFilter(category) {
       
-      console.log(category);
-      this.goTo( '#' + category.replace( /[^A-zА-я]/ig, '').trim())
+      if(category) {
+        this.goTo( '#' + category.replace( /[^A-zА-я]/ig, '').trim(), {
+          container: 'scenarios-scroll-container',
+          easing: 'linear',
+          offset: -100
+        })
+      }
     }
   },
   apollo: {
