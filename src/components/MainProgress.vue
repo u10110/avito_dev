@@ -107,6 +107,7 @@ export default {
   border-radius: 20px;
   color: #FFFFFF !important;
   margin: 0px 32px 65px;
+  height: 172px;
 }
 .progress-block h3{
   font-family: Aeroport;

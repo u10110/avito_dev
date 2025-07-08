@@ -7,7 +7,7 @@
 
   <template v-if="result" >
     <div id="scenarios-scroll-container">
-      <div  v-for="category in result.getMainPageScenarios" :key="category.name" :id="category.name.replace(/[^A-zА-я]/ig, '').trim()">
+      <div  v-for="(category, index) in result.getMainPageScenarios" :key="category.name" :id="('category_' + index)">
         <div class="scenarios-category-title">
           <v-row justify="left">
             <v-col cols="6"><h3>{{category.name}}&nbsp;&nbsp;<span>{{category.scenarios.length}}</span></h3></v-col>
@@ -50,7 +50,6 @@ import CardBlock from '@/components/Scenarios/CardBlock';
 import IssuesDialog from '@/components/IssuesDialog';
 import { useQuery } from '@vue/apollo-composable'
 
-import * as VueScrollTo from 'vue-scrollto';
 
 
 const MainContent = gql`
@@ -103,22 +102,6 @@ export default {
     },
     getChildInterface(childInterface) {
       this.$options.childInterface = childInterface;
-    },
-    setCategoryFilter(category) {
-      const options = {
-          container: 'body',
-          easing: 'ease-in',
-          lazy: false,
-          offset: -60,
-          force: true,
-          cancelable: true,
-          x: false,
-          y: true
-      }
-      if(category) {
-        console.log(category)
-        VueScrollTo.scrollTo('#' + category.replace( /[^A-zА-я]/ig, '').trim(), 500, options)
-      }
     }
   },
   apollo: {
