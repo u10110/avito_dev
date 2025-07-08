@@ -116,7 +116,7 @@ export default {
   line-height: 90%;
   color: #FFFFFF;
   text-align: left;
-  padding:20px 0 ;
+  padding:10px 0;
   letter-spacing: -4%;
 }
 .v-timeline-divider__dot--size-x-small {
@@ -138,9 +138,20 @@ export default {
   opacity: 0.4;
 }
 
-.v-timeline--horizontal strong {
-  font-family: Aeroport;
-  font-size: 24px;
+
+@media screen and (width >= 900px) {
+  .v-timeline--horizontal strong {
+    font-family: Aeroport;
+    font-size: 24px;
+  }
+}
+
+@media screen and (width <900px) {
+  .v-timeline--horizontal strong {
+    font-family: Aeroport;
+    font-size: 0.5em;
+    line-height: 0.5em;
+  }
 }
 
 

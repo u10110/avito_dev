@@ -180,7 +180,8 @@ export default {
   cursor: pointer;
 }
 .issues-dialog {
-  width: 800px;
+  max-width: 800px;
+  min-width: 350px;
   background-color: #171717;
   border-radius: 24px;
   overflow-y:auto;

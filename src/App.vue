@@ -110,36 +110,65 @@ export default {
    padding: 35px;
  }
 
- .header-title h1 {
-   font-family: Aeroport;
-   font-weight: 600;
-   font-size: 110px;
-   leading-trim: Cap height;
-   line-height: 90%;
-   letter-spacing: -4%;
+ @media screen and (width >= 900px) {
+  
+  .header-title h1 {
+    font-family: Aeroport;
+    font-weight: 600;
+    font-size: 110px;
+    leading-trim: Cap height;
+    line-height: 90%;
+    letter-spacing: -4%;
+  }
+
+
+  .top-header {
+    font-family: Aeroport;
+    font-weight: 500;
+    font-size: 110px;
+    leading-trim: Cap height;
+    line-height: 90%;
+    background: linear-gradient(90deg, #468648 0%, #7ACD7C 55.6%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+
+ .header-text {
+   font-size: 32px;
  }
+
+
+}
+
+@media screen and (width  < 900px) {
+  
+  .header-title h1 {
+    font-family: Aeroport;
+    font-weight: 600;
+    font-size: 3em;
+    leading-trim: Cap height;
+    line-height: 90%;
+    letter-spacing: -4%;
+  }
+
+  .header-text {
+   font-size: 2em;
+ }
+
+}
+
 
 .header-title h1 img{
   vertical-align:middle;
-}
-
-.top-header {
-  font-family: Aeroport;
-  font-weight: 500;
-  font-size: 110px;
-  leading-trim: Cap height;
-  line-height: 90%;
-  background: linear-gradient(90deg, #468648 0%, #7ACD7C 55.6%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 
 
  .header-text {
    font-family: 'Manrope-Medium';
 
-   font-size: 32px;
+ 
    leading-trim: Cap height;
    line-height: 126%;
    letter-spacing: 0%;
