@@ -2,7 +2,7 @@
   <div class="issue-card">
     <div class="issue-title">{{ issue.label }}</div>
     <div class="issue-text">
-      {{ issue.label  }}
+      {{ issue.description  }}
     </div>
     <div class="issue-jira-link" v-if="issue.jira">
       Тикет в Jira:
