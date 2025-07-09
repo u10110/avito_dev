@@ -1,13 +1,13 @@
 <template>
-  <div class="filter-container-wrapper">
+  <div class="filter-container-wrapper" :sticky="sticky">
     <section class="page" >
       <div class="filter-container"  >
         <div v-if="loading" class="loading" align="center">Loading...</div>
 
         <div v-if="error" class="error" align="center" >{{ error }}</div>
 
-        <v-row v-if="result" justify="left" >
-          <v-col cols="auto" v-for="(category, index) in result.getCategories" :key="index">
+        <v-row v-if="result" justify="left" class="flex-nowrap">
+          <v-col cols="auto" class="d-flex justify-center" v-for="(category, index) in result.getCategories" :key="index">
             <a :href="('#category_' + index)" @click="(event) => filterScenarios('category_' + index, event)" >
               <v-btn-toggle v-model="toggle_exclusive">
                 <v-btn rounded="xl" size="x-large"  tonal block  :value=category.name >
@@ -83,22 +83,67 @@ export default {
 </script>
 
 <style>
-@media screen and (width >= 900px) {
-  .filter-container-wrapper {
-    position: sticky;
+@media screen and (width >= 700px) {
+  .filter-container {
+      padding: 25px 65px 25px 45px;
+  }
+  
+  .filter-container .v-btn {
+    padding: 20px;
+    height: 64px;
+    border-radius: 32px !important;
+  }
+
+  .filter-container .v-btn-group--density-default.v-btn-group{
+    height: 64px;
+  }
+
+  .filter-container .v-btn__content {
+    font-size: 18px;
+    line-height: 22px;
+
+  }
+
+  .filter-container .flex-nowrap {
+    flex-wrap: wrap !important;
   }
 }
+
+@media screen and (width < 700px) {
+  .filter-container{
+    overflow-x: auto;
+    padding: 25px 16px 25px 16px;
+  }
+   
+  .filter-container .v-btn {
+    padding: 10px;
+    height: 36px;
+    border-radius: 32px !important;
+  }
+
+  .filter-container .v-btn-group--density-default.v-btn-group{
+    height: 36px;
+  }
+
+  .filter-container .v-btn__content {
+    font-size: 13px;
+    line-height: 16px;
+  }
+
+  .filter-container .v-col {
+    padding:6px;
+  }
+}
+
 .filter-container-wrapper {
+  position: sticky;
   width: 100%;
   top: 0;
-  z-index: 1000;
+  z-index: 10000;
   background-color: black;
   border-bottom: 1px solid #292929;
 }
-.filter-container {
-  padding: 25px 65px 25px 45px;
 
-}
 
 .filter-container a {
   text-decoration: none;
@@ -108,11 +153,10 @@ export default {
 .filter-container .v-btn__content {
   font-family: 'Manrope-Medium';
   font-weight: 500;
-  font-size: 18px;
-  line-height: 22px;
   text-transform:none;
   color: #FFFFFF;
-  letter-spacing: -4%;
+  letter-spacing: -0.02em;
+
 }
 .filter-container .v-btn__content span{
   margin-left: 5px;
@@ -121,10 +165,7 @@ export default {
 
 
 .filter-container .v-btn {
-  padding: 20px;
   background-color: #292929;
-  height: 64px;
-  border-radius: 32px !important;
 }
 
 .filter-container .v-btn.v-btn--active {
@@ -137,9 +178,7 @@ export default {
 
 }
 
-.filter-container .v-btn-group--density-default.v-btn-group{
-  height: 64px;
-}
+
 
 
 

@@ -14,7 +14,7 @@
             </div>
           </div>
           <div class="header-text"   align="left">
-            <div style="width: 65%">
+            <div >
               Мы стремимся сделать опыт продавцов и покупателей максимально удобным и приятным.
               Для этого мы запускаем портал с ключевыми пользовательскими сценариями.
             </div>
@@ -78,7 +78,7 @@ export default {
 
 @font-face {
   font-family: 'Manrope-Bold';
-  src: local('Manrope-Medium'), local('Manrope-Medium'),
+  src: local('Manrope-Bold'), local('Manrope-Bold'),
   url('@/assets/fonts/Manrope_Cut_008-ExtraBold.ttf') format('truetype'),
   url('@/assets/fonts/Manrope_Cut_008-ExtraBold.eot') format('eot');
   font-weight: 300;
@@ -103,14 +103,13 @@ export default {
  }
  .logo {
    width: 100%;
-   padding: 70px 35px 35px 35px;
+
  }
  .header {
    width: 100%;
-   padding: 35px;
  }
 
- @media screen and (width >= 900px) {
+ @media screen and (width >= 700px) {
   
   .header-title h1 {
     font-family: Aeroport;
@@ -129,33 +128,58 @@ export default {
 
  .header-text {
    font-size: 32px;
+   padding: 35px 35px 70px 35px;
+ }
+
+
+ .header-text > div{
+   width: 65%;
+ }
+
+ .logo {
+   padding: 70px 35px 35px 35px;
+ }
+
+ .header {
+   padding: 35px;
  }
 
 
 }
 
-@media screen and (width  < 900px) {
+@media screen and (width  < 700px) {
   
   .header-title h1 {
     font-family: Aeroport;
     font-weight: 600;
-    font-size: 3em;
+    font-size: 57px;
     leading-trim: Cap height;
     line-height: 90%;
     letter-spacing: -4%;
   }
 
   .header-title img {
-   height: 0.8em;
+   height: 42px;
   }
 
   .top-header {
-    font-size: 3em;
+    font-size: 57px;
   }
 
   .header-text {
-   font-size: 1em;
+    font-size: 18px;
+    padding: 16px 16px 35px 16px;
+  }
+
+
+ .logo {
+   padding: 35px 16px 16px 16px;
  }
+
+ .header {
+   padding:16px;
+ }
+
 
 }
 
@@ -177,13 +201,11 @@ export default {
 
  .header-text {
    font-family: 'Manrope-Medium';
-
- 
    leading-trim: Cap height;
    line-height: 126%;
    letter-spacing: 0%;
    color: #FFFFFF;
-   padding: 35px 35px 70px 35px;
+
  }
 
  .footer {

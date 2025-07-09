@@ -21,7 +21,7 @@
           dot-color="white"
           size="x-small"
       >
-        <div class="d-flex">
+        <div class="d-flex progress-text-to-hide">
           <div>
             <strong>25%</strong>
           </div>
@@ -32,7 +32,7 @@
           dot-color="white"
           size="x-small"
       >
-        <div class="d-flex">
+        <div class="d-flex progress-text-to-hide">
           <div>
             <strong>50%</strong>
           </div>
@@ -43,7 +43,7 @@
           dot-color="white"
           size="x-small"
       >
-        <div class="d-flex">
+        <div class="d-flex progress-text-to-hide">
           <div>
             <strong>75%</strong>
           </div>
@@ -103,21 +103,18 @@ export default {
 */
 .progress-block {
   background-color: #171717;
-  padding: 20px 35px;
+ 
   border-radius: 20px;
   color: #FFFFFF !important;
-  margin: 0px 32px 65px;
-  height: 172px;
+
 }
 .progress-block h3{
   font-family: Aeroport;
   font-weight: 700;
-  font-size: 36px;
   leading-trim: Cap height;
   line-height: 90%;
   color: #FFFFFF;
   text-align: left;
-  padding:10px 0;
   letter-spacing: -4%;
 }
 .v-timeline-divider__dot--size-x-small {
@@ -140,18 +137,43 @@ export default {
 }
 
 
-@media screen and (width >= 900px) {
+@media screen and (width >= 700px) {
   .v-timeline--horizontal strong {
     font-family: Aeroport;
     font-size: 24px;
   }
+  .progress-block {
+    padding: 20px 35px;
+    margin: 0px 32px 65px;
+    height: 210px;
+  }
+
+  .progress-block h3{
+    font-size: 36px;
+    padding:10px 0;
+  }
 }
 
-@media screen and (width <900px) {
+@media screen and (width <700px) {
   .v-timeline--horizontal strong {
     font-family: Aeroport;
-    font-size: 0.5em;
-    line-height: 0.5em;
+    font-size: 15px;
+    line-height: 100%;
+  }
+
+  .progress-block {
+    padding: 24px 20px;
+    margin: 0px 16px 32px;
+  }
+
+
+  .progress-block h3{
+    font-size: 20px;
+    padding:10px 0;
+  }
+
+  .progress-text-to-hide {
+    display: none !important;
   }
 }
 

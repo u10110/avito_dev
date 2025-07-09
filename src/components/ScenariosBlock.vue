@@ -10,8 +10,8 @@
       <div  v-for="(category, index) in result.getMainPageScenarios" :key="category.name" :id="('category_' + index)">
         <div class="scenarios-category-title">
           <v-row justify="left">
-            <v-col cols="6"><h3>{{category.name}}&nbsp;&nbsp;<span>{{category.scenarios.length}}</span></h3></v-col>
-            <v-col cols="6">
+            <v-col cols="auto"><h3>{{category.name}}&nbsp;&nbsp;<span>{{category.scenarios.length}}</span></h3></v-col>
+            <v-col cols="auto" class="ms-auto d-flex justify-end">
               <div class="scenarios-less-count">
                 Осталось {{  category.issues.completed }} проблем из {{  category.issues.all }}
               </div>
@@ -119,14 +119,68 @@ export default {
 hr {
   color: #292929;
 }
-.scenarios-category-title {
-  padding: 35px 35px 13px;
-  margin-top: 16px;
+
+@media screen and (width >= 700px) {
+  .scenarios-category-title {
+    padding: 35px 35px 13px;
+    margin-top: 16px;
+  }
+
+  .scenarios-category-title h3{
+    font-size: 40px;
+  }
+
+  .scenarios-less-count {
+    font-size: 18px;
+    line-height: 40px;
+  }
+
+  .scenarios-list > div {
+    display:  flex;
+    margin-left: 24px;
+    margin-top: 24px;
+  }
+  .scenario-category-separator{
+    margin: 110px 0 0px
+  }
 }
+
+
+@media screen and (width < 700px) {
+  .scenarios-category-title {
+    padding: 16px 16px 13px;
+    margin-top: 8px;
+  }
+
+  .scenarios-category-title  div.ms-auto {
+    margin-inline-start:revert !important;
+    width: 100%;
+    justify-content: flex-start !important;
+    padding: 0px 16px !important;
+  }
+  .scenarios-category-title h3{
+    font-size: 23px;
+  }
+
+  .scenarios-less-count {
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  .scenarios-list > div {
+    display:  flex;
+    margin: 16px;
+    width: 100%;
+  }
+  .scenario-category-separator{
+    margin: 55px 0 0px
+  }
+}
+
+
 .scenarios-category-title h3{
   font-family: Aeroport;
   font-weight: 500;
-  font-size: 40px;
   leading-trim: Cap height;
   line-height: 90%;
   letter-spacing: -4%;
@@ -141,15 +195,12 @@ hr {
 .scenarios-less-count {
   font-family: 'Manrope-Medium';
   font-weight: 500;
-  font-size: 18px;
-  line-height: 40px;
   text-align: right;
   color: #FFFFFF;
   opacity: 0.5;
 }
 
 .scenarios-list {
-  padding: 0 8px;
   display:  flex;
   align-items: stretch ;
   flex-direction: row ;
@@ -158,15 +209,12 @@ hr {
 
 .scenarios-list > div {
   display:  flex;
-  margin-left: 24px;
-  margin-top: 24px;
 }
 
 .scenario-category-separator{
-  width: 1352px;
-  color: #FFFFFF;
-  opacity: 0.2;
-  margin: 110px 0 0px
+    width: 90%;
+    color: #FFFFFF;
+    opacity: 0.2;
 }
 
 </style>

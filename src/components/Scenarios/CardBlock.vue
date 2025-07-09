@@ -1,7 +1,7 @@
 <template>
   <div class="scenario-card">
     <div class="scenario-card-img">
-      <div><img :src=img /></div>
+      <div align="center"><img :src=img /></div>
     </div>
     <hr/>
     <div class="scenario-card-body" >
@@ -63,33 +63,65 @@ export default {
 
 
 <style>
+@media screen and (width >= 700px) {
+  .scenario-card {
+    width:326px;
+  }
+  .scenario-card-img{
+    width:326px;
+    height:326px;
+  }
+  .scenario-card-body {
+    padding: 20px;
+    width:326px;
+    height: calc(100% - 326px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .scenario-card-body-text {
+    min-height: 206px;
+  }
+  .scenario-card-text{
+    margin-top:10px;
+  }
+}
+ 
+@media screen and (width < 700px) {
+  .scenario-card {
+    width:100%;
+
+  }
+  .scenario-card-img{
+    width:100%;
+    height:163px;
+  }
+
+  .scenario-card-img img {
+    height:163px;
+  
+  }
+  .scenario-card-body {
+    padding: 20px;
+    width:100%;
+  }
+  .scenario-card-text{
+    margin-top:5px;
+  }
+}
+
 .scenario-card {
   background-color: #171717;
-  width:326px;
-
   border-radius: 24px;
 }
 
-.scenario-card-img{
-  width:326px;
-  height:326px;
-  border-bottom:1px solid #323232;
-}
 
 
 .scenario-card-body {
-  padding: 20px;
-  width:326px;
-  height: calc(100% - 326px);
   color: #FFFFFF;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
 }
 
-.scenario-card-body-text {
-  min-height: 206px;
-}
+
 
 .scenario-card-body strong{
   font-family: Aeroport;
@@ -101,7 +133,6 @@ export default {
 }
 
 .scenario-card-text {
-  margin-top:10px;
   font-family: 'Manrope-Medium';
   font-weight: 500;
   font-size: 15px;
