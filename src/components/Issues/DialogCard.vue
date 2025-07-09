@@ -1,91 +1,80 @@
 <template>
   <div class="issue-card">
-    <v-row  justify="left" >
-      <v-col>
-          <div class="issue-title">{{ issue.label }}</div>
-          <div class="issue-jira-link" v-if="issue.jira">
-            Тикет в Jira:
-            <img  height="14" src="@/assets/link-variant.svg">
-            <a href="" >
-              {{ issue.jira}}
-            </a>
+    <div class="issue-title">{{ issue.label }}</div>
+    <div class="issue-text">
+      {{ issue.label  }}
+    </div>
+    <div class="issue-jira-link" v-if="issue.jira">
+      Тикет в Jira:
+      <img  height="14" src="@/assets/link-variant.svg">
+      <a href="" >
+        {{ issue.jira}}
+      </a>
+    </div>
+    <div class="issue-images" v-if="issue.link">
+      Скриншоты в:
+      <img  height="14" src="@/assets/link-variant.svg">
+      <a href="{{ issue.link}}" >
+          Boardmix
+      </a>
+    </div>
+    <div class="issue-title-arrow-steps">
+      <div class="first-arrow">
+        <div v-if="issue.status.indexOf('В работе') > -1">
+          <div class="fletching">
+            <img src="@/assets/arrow-steps/arrow-fletching-purple.svg" />
           </div>
-      </v-col>
-      <v-col>
-        <div class="issue-text">
-          {{ issue.description }}
+          <div class="shaft purple">{{issue.status}}</div>
+          <div class="arrowhead">
+            <img src="@/assets/arrow-steps/arrowhead-purple.svg" />
+          </div>
         </div>
-      </v-col>
-    </v-row>
-    <v-row>
-      <v-col>
-        <div class="issue-title-arrow-steps">
-          <div class="first-arrow">
-            <div v-if="issue.status.indexOf('В работе') > -1">
-              <div class="fletching">
-                <img src="@/assets/arrow-steps/arrow-fletching-purple.svg" />
-              </div>
-              <div class="shaft purple">{{issue.status}}</div>
-              <div class="arrowhead">
-                <img src="@/assets/arrow-steps/arrowhead-purple.svg" />
-              </div>
-            </div>
-            <div  v-else-if="issue.status.indexOf('Исправлено') > -1" >
-              <div class="fletching">
-                <img src="@/assets/arrow-steps/arrow-fletching-green.svg" />
-              </div>
-              <div class="shaft green">{{issue.status}}</div>
-              <div class="arrowhead">
-                <img src="@/assets/arrow-steps/arrowhead-green.svg" />
-              </div>
-            </div>
-            <div  v-else >
-              <div class="fletching">
-                <img src="@/assets/arrow-steps/arrow-fletching-blue.svg" />
-              </div>
-              <div class="shaft blue">{{issue.status}}</div>
-              <div class="arrowhead">
-                <img src="@/assets/arrow-steps/arrowhead-blue.svg" />
-              </div>
-            </div>
+        <div  v-else-if="issue.status.indexOf('Исправлено') > -1" >
+          <div class="fletching">
+            <img src="@/assets/arrow-steps/arrow-fletching-green.svg" />
           </div>
-          <div class="second-arrow" v-if="issue?.platforms?.length > 0">
-            <div class="fletching">
-              <img src="@/assets/arrow-steps/arrow-fletching.svg" />
-            </div>
-            <div class="shaft">{{ issue.platforms[0] }}</div>
-            <div v-if="issue.platforms.length > 1" class="steps-slash" >
+          <div class="shaft green">{{issue.status}}</div>
+          <div class="arrowhead">
+            <img src="@/assets/arrow-steps/arrowhead-green.svg" />
+          </div>
+        </div>
+        <div  v-else >
+          <div class="fletching">
+            <img src="@/assets/arrow-steps/arrow-fletching-blue.svg" />
+          </div>
+          <div class="shaft blue">{{issue.status}}</div>
+          <div class="arrowhead">
+            <img src="@/assets/arrow-steps/arrowhead-blue.svg" />
+          </div>
+        </div>
+      </div>
+      <div class="second-arrow" v-if="issue?.platforms?.length > 0">
+        <div class="fletching">
+          <img src="@/assets/arrow-steps/arrow-fletching.svg" />
+        </div>
+        <div class="shaft">{{ issue.platforms[0] }}</div>
+        <div v-if="issue.platforms.length > 1" class="steps-slash" >
+          <img src="@/assets/arrow-steps/step-slash-w-nxt.svg" />
+        </div>
+        <div v-else >
+          <img src="@/assets/arrow-steps/step-slash.svg" />
+        </div>
+        <template v-for="(platform, index) in issue.platforms" :key="index">
+          <template v-if="index > 0">
+            <div class="shaft" >{{ platform}}</div>
+            <div v-if="index < issue.platforms.length - 1 " class="steps-slash">
               <img src="@/assets/arrow-steps/step-slash-w-nxt.svg" />
             </div>
-            <div v-else >
-              <img src="@/assets/arrow-steps/step-slash.svg" />
+            <div v-else  >
+              <img src="@/assets/arrow-steps/arrow-end-fletching.svg" />
             </div>
-            <template v-for="(platform, index) in issue.platforms" :key="index">
-              <template v-if="index > 0">
-                <div class="shaft" >{{ platform}}</div>
-                <div v-if="index < issue.platforms.length - 1 " class="steps-slash">
-                  <img src="@/assets/arrow-steps/step-slash-w-nxt.svg" />
-                </div>
-                <div v-else  >
-                  <img src="@/assets/arrow-steps/arrow-end-fletching.svg" />
-                </div>
-              </template>
+          </template>
 
-            </template>
-          </div>
-          <div class="clear"></div>
-        </div>
-      </v-col>
-      <v-col>
-        <div class="issue-images" v-if="issue.link">
-          Скриншоты в:
-          <img  height="14" src="@/assets/link-variant.svg">
-          <a href="{{ issue.link}}" >
-              Boardmix
-          </a>
-        </div>
-      </v-col>
-    </v-row>
+        </template>
+      </div>
+      <div class="clear"></div>
+    </div>
+    <div class="clear"></div>
   </div>
 </template>
 
@@ -100,9 +89,28 @@ export default {
 </script>
 
 <style>
+
 .issue-card {
-   border-radius: 24px;
-  padding: 32px 32px 20px 32px;
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  flex-wrap:  wrap ;
+}
+
+@media screen and (width >= 700px) {
+  .issue-card {
+    padding: 32px 32px 20px 32px;
+  }
+}
+
+@media screen and (width < 700px) {
+  .issue-card {
+    padding: 28px 20px 28px 20px;
+  }
+}
+
+.issue-card {
+  border-radius: 24px;
   background-color: #292929;
 }
 .issue-title {
@@ -112,6 +120,7 @@ export default {
   leading-trim: Cap height;
   line-height: 100%;
   letter-spacing: -2%;
+  max-width: 300px;
 }
 .issue-text {
   font-family: 'Manrope-Medium';
@@ -120,10 +129,12 @@ export default {
   leading-trim: Cap height;
   line-height: 138%;
   letter-spacing: 0%;
+  max-width: 300px;
 }
 
 .issue-images {
   padding-top: 10px;
+  max-width: 300px;
 }
 
 
@@ -140,6 +151,7 @@ export default {
   letter-spacing: 0%;
   padding: 20px 0;
   opacity: 0.5;
+  max-width: 300px;
 }
 
 .issue-images a{
@@ -164,6 +176,7 @@ export default {
 
 .issue-title-arrow-steps{
   padding-top: 24px;
+  max-width: 300px;
 }
 
 .issue-title-arrow-steps div {

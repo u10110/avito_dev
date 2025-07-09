@@ -1,7 +1,7 @@
 <template>
   <v-dialog
       v-model="issueModal"
-      width="800"
+      class="issues-dialog-modal"
       scrollable="true"
   >
 
@@ -21,7 +21,7 @@
         </div>
         <div class="issues-dialog-progress">
           <v-row justify="left" class="status-filter-line">
-            <v-col cols="6">
+            <v-col cols="auto">
               <span class="issues-dialog-progress-status">
                 {{ scenario.issues.completed }} из
                 {{ scenario.issues.all }} исправлено</span>&nbsp;
@@ -29,7 +29,7 @@
                   {{ scenario.issues.percent }}%
                </span>
             </v-col>
-            <v-col cols="6" align="right">
+            <v-col cols="6" align="right" class="mobile-hide">
               <v-row justify="end" >
                 <span class="issues-dialog-swith-label">Только исправленные</span>&nbsp;&nbsp;
                   <v-switch
@@ -54,6 +54,20 @@
                   buffer-value="2"
                   rounded="pill"
               ></v-progress-linear>
+            </v-col>
+          </v-row>
+          <v-row  class="mobile-show status-filter-line">
+            <v-col cols="auto">
+              <span class="issues-dialog-swith-label">Только исправленные</span>&nbsp;&nbsp;
+            </v-col>
+            <v-col cols="4">
+              <v-switch
+                      hide-details
+                      color="success"
+                      v-model="onlyCompleted"
+                      @change="loadIssues(category, scenario)"
+                  >
+                  </v-switch>
             </v-col>
           </v-row>
         </div>
@@ -149,6 +163,72 @@ export default {
 </script>
 
 <style>
+
+@media screen and (width >= 700px) {
+  .v-overlay{
+    backdrop-filter: blur(5px);
+  }
+
+
+  .issues-dialog {
+    max-width: 800px;
+    min-width: 350px;
+    border-radius: 24px;
+  }
+
+  .dialog-description {
+    padding: 0  80px;
+  }
+
+  .mobile-show{
+    display: none;
+  }
+}
+
+@media screen and (width < 700px) {
+  .issues-dialog-modal {
+    width: 100%;
+  }
+  .issues-dialog-modal .v-overlay__content{
+    padding: 0px;
+    margin: 0px;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    min-width: 100%;
+    max-height:100%;
+    min-height:100%;
+    background-color: #171717;
+  }
+  
+  .issues-dialog {
+    width: 100%;
+  }
+
+  .dialog-close{
+    position: absolute;
+    right: 0px;
+  }
+
+  .category-badge{
+    margin-top: 24px;
+  }
+
+  .dialog-description{
+    padding: 0  16px;
+  }
+
+  .mobile-hide{
+    display: none;
+  }
+
+  .mobile-show{
+    display: flex;
+    margin: 0px !important;
+  }
+
+}
+
 .category-badge {
   font-family: 'Manrope-Medium';
   font-weight: 500;
@@ -161,16 +241,14 @@ export default {
   height: 44px;
   min-width: 81px;
 }
-.v-overlay{
-  backdrop-filter: blur(5px);
-}
+
 .issues-dialog h1 {
   font-family: Aeroport;
   font-weight: 500;
   font-size: 56px;
   leading-trim: Cap height;
   line-height: 90%;
-  letter-spacing: -4%;
+  letter-spacing: -0.02em;
   padding: 32px 0;
 }
 .dialog-close{
@@ -180,16 +258,10 @@ export default {
   cursor: pointer;
 }
 .issues-dialog {
-  max-width: 800px;
-  min-width: 350px;
   background-color: #171717;
-  border-radius: 24px;
   overflow-y:auto;
 }
 
-.dialog-description {
-  padding: 0  80px;
-}
 
 .dialog-description .v-btn {
   padding: 20px;
@@ -272,9 +344,9 @@ export default {
   padding: 0;
 }
 
-
 .issues-dialog-progress .bg-primary {
   background: linear-gradient(90deg, #468648 0%, #7ACD7C 100%) !important;
 }
+
 
 </style>

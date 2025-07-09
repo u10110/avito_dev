@@ -29,11 +29,24 @@ export default {
 </script>
 
 <style>
-.dialog-list {
-  padding: 12px  48px;
+@media screen and (width >= 700px) {
+  .dialog-list > div {
+    margin-top: 24px;
+  }
+  .dialog-list {
+    padding: 12px  48px;
+  }
 }
 
-.dialog-list > div {
-   margin-top: 24px;
+@media screen and (width < 700px) {
+  .dialog-list > div {
+    margin-top: 16px;
+  }
+  .dialog-list {
+    padding: 16px;
+    margin-top: 8px;
+  }
 }
+
+
 </style>

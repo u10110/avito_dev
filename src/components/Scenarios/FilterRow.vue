@@ -139,7 +139,7 @@ export default {
   position: sticky;
   width: 100%;
   top: 0;
-  z-index: 10000;
+  z-index: 1000;
   background-color: black;
   border-bottom: 1px solid #292929;
 }
