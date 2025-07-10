@@ -3,20 +3,35 @@
     <div class="bg1">
       <div align="center" class="bg2">
         <section class="page">
-          <div class="logo"  align="left">
-            <img src="@/assets/logo.svg"/>
-          </div>
+          <v-row cols="12">
+            <v-col cols="7">
+              <div class="logo"  align="left">
+                <img src="@/assets/logo.svg"/>
+              </div>
+            </v-col>
+            <v-col cols="5">
+
+                <v-btn-toggle
+                  v-model="locale"
+                  class="language-toggle"
+                >
+                  <v-btn value="ru" @click="setLanguage('ru')">RU</v-btn>
+                  <v-btn value="en" @click="setLanguage('en')">En</v-btn>
+                </v-btn-toggle>
+
+            </v-col>
+          </v-row>
+      
           <div class="header"  align="left">
             <div class="header-title">
-              <h1 class="top-header">20 ключевых сценариев</h1>
-              <h1>опыта &nbsp;<img src="@/assets/header-box.svg" /> покупки </h1>
-              <h1>и <img src="@/assets/header-hands.svg" />  продажи на Авито</h1>
+              <h1 class="top-header">{{t('top-header-1')}}</h1>
+              <h1>{{t('top-header-2')}} &nbsp;<img src="@/assets/header-box.svg" /> {{t('top-header-3')}} </h1>
+              <h1>{{t('top-header-4')}} <img src="@/assets/header-hands.svg" />  {{t('top-header-5')}}</h1>
             </div>
           </div>
           <div class="header-text"   align="left">
             <div >
-              Мы стремимся сделать опыт продавцов и покупателей максимально удобным и приятным.
-              Для этого мы запускаем портал с ключевыми пользовательскими сценариями.
+              {{t('header-text')}}
             </div>
           </div>
           <MainProgress/>
@@ -25,7 +40,7 @@
           <div class="footer" align="center">
             <img src="@/assets/logo.svg"/>
             <div>
-              20 ключевых сценариев опыта покупки<br/> и продажи на Авито
+              {{t('footer-text')}}
             </div>
           </div>
       </div>
@@ -36,10 +51,31 @@
 <script>
 import MainProgress from '@/components/MainProgress'
 import ScenariosBlock from '@/components/ScenariosBlock'
+import { useI18n } from 'vue-i18n';
+
 
 export default {
+  setup() {
+    const { t, locale } = useI18n();
+    return { t, locale };
+  },
   created () {
-    document.title = "22 ключевых сценариев опыта  покупки и продажи на Авито";
+    const { t } = useI18n();
+    document.title = t('title');
+  },
+  methods: {
+    setLanguage (newLang) {
+      this.locale = newLang;
+      localStorage.setItem('lang', newLang);
+    }
+  },
+  watch: {
+    locale: {
+      handler(newLang) {
+        localStorage.setItem('lang', newLang);
+      },
+      immediate: true,
+    },
   },
   components: {
     MainProgress,
@@ -103,8 +139,10 @@ export default {
  }
  .logo {
    width: 100%;
-
  }
+ .logo img{
+    max-width: 280px;
+  }
  .header {
    width: 100%;
  }
@@ -148,7 +186,27 @@ export default {
 }
 
 @media screen and (width  < 700px) {
-  
+  .language-toggle {
+    margin-top:23px;
+    width: 105px;
+    height: 42px !important;
+    border-radius: 12px !important;
+    background-color: #262624;
+    padding: 4px
+  }
+  .language-toggle .v-btn  {
+
+    width: 48px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    border-radius: 8px !important;
+    color: #FFFFFF;
+  }
+
+  .language-toggle .v-btn:active {
+    background-color: #454442;
+  }
+
   .header-title h1 {
     font-family: Aeroport;
     font-weight: 600;
@@ -173,9 +231,11 @@ export default {
 
 
  .logo {
-   padding: 35px 16px 16px 16px;
+   padding: 34px 16px 16px 16px;
  }
-
+ .logo img{
+    height: 22px;
+  }
  .header {
    padding:16px;
  }

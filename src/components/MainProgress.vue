@@ -4,7 +4,7 @@
    <div v-else-if="error" class="error">{{ error }}</div>
 
    <div v-else-if="result" class="progress-block" >
-     <h3>Наш прогресс</h3>
+     <h3>{{ t('progress-bar-header') }}</h3>
     <v-timeline align="start" side="end"  direction="horizontal" line-color="#292929">
       <v-timeline-item
           dot-color="white"
@@ -56,7 +56,7 @@
       >
         <div class="d-flex">
           <div>
-            <strong>100% исправлено</strong>
+            <strong>100% {{ t('fixed') }}</strong>
           </div>
         </div>
       </v-timeline-item>
@@ -69,6 +69,8 @@
 <script>
 import gql from 'graphql-tag'
 import {useQuery} from "@vue/apollo-composable";
+import { useI18n } from 'vue-i18n';
+
 
 const MainProgress = gql`
    query MainProgress {
@@ -83,9 +85,9 @@ const MainProgress = gql`
 export default {
   setup() {
     const { result, loading, error} = useQuery(MainProgress);
-
+    const { t, locale } = useI18n();
     return {
-      result, loading, error
+      result, loading, error, t, locale
     }
   },
   apollo: {

@@ -13,7 +13,7 @@
             <v-col cols="auto"><h3>{{category.name}}&nbsp;&nbsp;<span>{{category.scenarios.length}}</span></h3></v-col>
             <v-col cols="auto" class="ms-auto d-flex justify-end">
               <div class="scenarios-less-count">
-                Осталось {{  category.issues.completed }} проблем из {{  category.issues.all }}
+                {{ t('issue-counter', { completed: category.issues.completed, all: category.issues.all }) }}
               </div>
             </v-col>
           </v-row>
@@ -25,8 +25,8 @@
                   class="cursor-pointer"
                   @click="openIssues({name: category.name}, scenario)"
                   :img="scenario.img"
-                  :title="scenario.title"
-                  :description="scenario.description"
+                  :title="(scenario.title[locale])"
+                  :description="(scenario.description[locale])"
                   :issues="scenario.issues"
               />
             </div>
@@ -49,7 +49,7 @@ import FilterRow from '@/components/Scenarios/FilterRow';
 import CardBlock from '@/components/Scenarios/CardBlock';
 import IssuesDialog from '@/components/IssuesDialog';
 import { useQuery } from '@vue/apollo-composable'
-
+import { useI18n } from 'vue-i18n';
 
 
 const MainContent = gql`
@@ -64,8 +64,14 @@ const MainContent = gql`
       scenarios {
         key
         img
-        title
-        description
+        title {
+          ru
+          en
+        }
+        description{
+          ru
+          en
+        }
         issues {
           all
           completed
@@ -83,13 +89,15 @@ export default {
     IssuesDialog,
   },
    setup() {
-
+    const { t, locale } = useI18n();
     const { result, loading, error} =  useQuery(MainContent);
 
     return {
       result,
       loading,
-      error
+      error,
+      t,
+      locale
     }
   },
   methods: {

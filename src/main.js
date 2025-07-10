@@ -6,6 +6,7 @@ import * as components from 'vuetify/components'
 import * as directives from 'vuetify/directives'
 import { provideApolloClient } from "@vue/apollo-composable";
 import { ApolloClient, createHttpLink, InMemoryCache} from '@apollo/client/core'
+import i18n from './i18n';
 
 const httpLink = createHttpLink({
     uri: '/graphql',
@@ -29,4 +30,4 @@ const vuetify = createVuetify({
     directives,
 })
 provideApolloClient(apolloClient);
-createApp(App).use(vuetify).mount('#app')
+createApp(App).use(vuetify).use(i18n).mount('#app')

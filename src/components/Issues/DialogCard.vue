@@ -5,14 +5,14 @@
       {{ issue.description  }}
     </div>
     <div class="issue-jira-link" v-if="issue.jira">
-      Тикет в Jira:
+      {{ t('jira-link') }}:
       <img  height="14" src="@/assets/link-variant.svg">
       <a href="" >
         {{ issue.jira}}
       </a>
     </div>
     <div class="issue-images" v-if="issue.link">
-      Скриншоты в:
+      {{ t('boardmix-link') }}:
       <img  height="14" src="@/assets/link-variant.svg">
       <a href="{{ issue.link}}" >
           Boardmix
@@ -79,12 +79,16 @@
 </template>
 
 <script>
-
+import { useI18n } from 'vue-i18n';
 
 export default {
   props:[
       'issue'
   ],
+  setup() {
+    const { t } = useI18n();
+    return { t };
+  }
 }
 </script>
 

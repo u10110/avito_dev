@@ -48,12 +48,11 @@ export default {
   setup() {
     const selectedFilter = ref(null)
     const { result, loading, error} =  useQuery(categoriesList);
-
     return {
       selectedFilter,
       result,
       loading,
-      error,
+      error
     }
   },
   data () {

@@ -15,23 +15,23 @@
             <div class="category-badge">{{ category.name }}</div>
           </v-col>
         </v-row>
-        <h1>  {{ scenario.title }}</h1>
+        <h1>  {{ scenario.title[locale] }}</h1>
         <div class="scenario-description">
-          {{ scenario.description }}
+          {{ scenario.description[locale] }}
         </div>
         <div class="issues-dialog-progress">
           <v-row justify="left" class="status-filter-line">
             <v-col cols="auto">
               <span class="issues-dialog-progress-status">
-                {{ scenario.issues.completed }} из
-                {{ scenario.issues.all }} исправлено</span>&nbsp;
+                {{ t('progress-bar-text', { completed: scenario.issues.completed, all: scenario.issues.all }) }}
+              </span>&nbsp;
               &nbsp;<span class="issues-dialog-progress-status-percents">
                   {{ scenario.issues.percent }}%
                </span>
             </v-col>
             <v-col cols="6" align="right" class="mobile-hide">
               <v-row justify="end" >
-                <span class="issues-dialog-swith-label">Только исправленные</span>&nbsp;&nbsp;
+                <span class="issues-dialog-swith-label">{{ t('only-completed') }}</span>&nbsp;&nbsp;
                   <v-switch
                       hide-details
                       color="success"
@@ -58,7 +58,7 @@
           </v-row>
           <v-row  class="mobile-show status-filter-line">
             <v-col cols="auto">
-              <span class="issues-dialog-swith-label">Только исправленные</span>&nbsp;&nbsp;
+              <span class="issues-dialog-swith-label">{{ t('only-completed') }}</span>&nbsp;&nbsp;
             </v-col>
             <v-col cols="4">
               <v-switch
@@ -72,7 +72,7 @@
           </v-row>
         </div>
       </div>
-      <div v-if="loading" class="loading" align="center">Loading...</div>
+      <div v-if="loading" class="loading" align="center">{{ t('loading') }}</div>
       <div v-else-if="error" class="error">{{ error }}</div>
       <DialogList v-else-if="result" :issues="result.getScenarioIssues" />
     </div>
@@ -84,6 +84,7 @@ import { ref } from 'vue'
 import DialogList from '@/components/Issues/DialogList';
 import gql from "graphql-tag";
 import {useQuery} from "@vue/apollo-composable";
+import { useI18n } from 'vue-i18n';
 
 const DialogContent = gql`
   query ExampleQuery($Key: String!, $Completed: Boolean) {
@@ -119,10 +120,12 @@ export default {
   setup() {
     const issueModal = ref(null)
     const onlyCompleted =  ref(false);
-
+    const { t, locale } = useI18n();
     return {
       issueModal,
       onlyCompleted,
+      t,
+      locale
     }
 
   },

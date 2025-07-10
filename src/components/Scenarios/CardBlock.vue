@@ -36,7 +36,7 @@
             ></v-progress-linear>
           </v-col>
           <v-col align="left" class="scenario-card-progress-descr">
-            {{issues.completed}} из {{issues.all}} исправлено
+            {{t('progress-bar-text', { completed: issues.completed, all: issues.all })}}
           </v-col>
         </v-row>
       </div>
@@ -45,7 +45,7 @@
 </template>
 <script>
 //import gql from 'graphql-tag'
-
+import { useI18n } from 'vue-i18n';
 export default {
   props: [
       'img',
@@ -54,8 +54,9 @@ export default {
       'issues'
   ],
   setup() {
+    const { t } = useI18n();
     return {
-
+      t
     }
   }
 }
