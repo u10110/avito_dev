@@ -9,7 +9,7 @@
                 <img src="@/assets/logo.svg"/>
               </div>
             </v-col>
-            <v-col cols="5">
+            <v-col cols="5" align="right">
 
                 <v-btn-toggle
                   v-model="locale"
@@ -147,8 +147,32 @@ export default {
    width: 100%;
  }
 
- @media screen and (width >= 700px) {
+ .language-toggle {
   
+    width: 105px;
+    height: 42px !important;
+    border-radius: 12px !important;
+    background-color: #262624;
+    padding: 4px
+  }
+  .language-toggle .v-btn  {
+
+    width: 48px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    border-radius: 8px !important;
+    color: #FFFFFF;
+  }
+
+  .language-toggle .v-btn:active {
+    background-color: #454442;
+  }
+
+ @media screen and (width >= 700px) {
+  .language-toggle {
+    margin-top:60px;
+    margin-right:42px;
+  }
   .header-title h1 {
     font-family: Aeroport;
     font-weight: 600;
@@ -188,23 +212,7 @@ export default {
 @media screen and (width  < 700px) {
   .language-toggle {
     margin-top:23px;
-    width: 105px;
-    height: 42px !important;
-    border-radius: 12px !important;
-    background-color: #262624;
-    padding: 4px
-  }
-  .language-toggle .v-btn  {
-
-    width: 48px !important;
-    height: 34px !important;
-    min-width: 34px !important;
-    border-radius: 8px !important;
-    color: #FFFFFF;
-  }
-
-  .language-toggle .v-btn:active {
-    background-color: #454442;
+    margin-right:16px;
   }
 
   .header-title h1 {
