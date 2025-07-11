@@ -15,7 +15,7 @@
       {{ t('boardmix-link') }}:
       <img  height="14" src="@/assets/link-variant.svg">
       <a href="{{ issue.link}}" >
-          Boardmix
+        Boardmix
       </a>
     </div>
     <div class="issue-title-arrow-steps">
@@ -125,6 +125,7 @@ export default {
   line-height: 100%;
   letter-spacing: -2%;
   max-width: 300px;
+  flex: 0 0 50%;
 }
 .issue-text {
   font-family: 'Manrope-Medium';
@@ -134,11 +135,13 @@ export default {
   line-height: 138%;
   letter-spacing: 0%;
   max-width: 300px;
+  flex: 1 0 50%;
 }
 
 .issue-images {
   padding-top: 10px;
   max-width: 300px;
+  flex: 0 0 50%;
 }
 
 
@@ -156,9 +159,10 @@ export default {
   padding: 20px 0;
   opacity: 0.5;
   max-width: 300px;
+  flex: 1 0 50%;
 }
 
-.issue-images a{
+.issue-images {
   font-family: 'Manrope-Medium';
   font-weight: 500;
   font-size: 12px;
@@ -169,18 +173,20 @@ export default {
   opacity: 0.5;
 }
 
-.issue-jira-link img {
+
+.issue-jira-link img, .issue-images img{
   color: #FFFFFF;
 }
 
-.issue-jira-link a {
+.issue-jira-link a, .issue-images a {
   color: #FFFFFF;
-  font-family: 'Manrope-Bold';;
+  font-family: 'Manrope-Bold';
 }
 
 .issue-title-arrow-steps{
   padding-top: 24px;
   max-width: 300px;
+  flex: 0 0 50%;
 }
 
 .issue-title-arrow-steps div {
