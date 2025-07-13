@@ -202,14 +202,35 @@ export default {
    padding: 70px 35px 35px 35px;
  }
 
- .header {
-   padding: 35px;
- }
-
+  .header {
+    padding: 35px;
+  }
+  .footer {
+    padding-top:100px;
+  }
 
 }
 
 @media screen and (width  < 700px) {
+
+  
+  body {
+    overflow: hidden !important;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(90, 90, 90);
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+  }
+
   .language-toggle {
     margin-top:23px;
     margin-right:16px;

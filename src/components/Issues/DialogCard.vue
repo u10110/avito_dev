@@ -101,9 +101,23 @@ export default {
   flex-wrap:  wrap ;
 }
 
+.issue-title {
+
+  font-family: Aeroport;
+  font-weight: 700;
+  font-size: 18px;
+  leading-trim: Cap height;
+  line-height: 100%;
+  letter-spacing: -2%;
+}
+
 @media screen and (width >= 700px) {
   .issue-card {
     padding: 32px 32px 20px 32px;
+  }
+  .issue-title {
+    max-width: 300px;
+    flex: 0 0 50%;
   }
 }
 
@@ -111,22 +125,16 @@ export default {
   .issue-card {
     padding: 28px 20px 28px 20px;
   }
+  .issue-title {
+    flex: 0 0 100%;
+  }
 }
 
 .issue-card {
   border-radius: 24px;
   background-color: #292929;
 }
-.issue-title {
-  font-family: Aeroport;
-  font-weight: 700;
-  font-size: 18px;
-  leading-trim: Cap height;
-  line-height: 100%;
-  letter-spacing: -2%;
-  max-width: 300px;
-  flex: 0 0 50%;
-}
+
 .issue-text {
   font-family: 'Manrope-Medium';
   font-weight: 500;
