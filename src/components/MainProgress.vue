@@ -42,7 +42,7 @@
       </div>
       <div class="v-timeline-divider__inner-dot bg-white">
         <i class="v-icon notranslate v-theme--dark v-icon--size-x-small" aria-hidden="true"><!----></i>
-        <div class="progress-line-dot-item-text  progress-text-to-hide">
+        <div class="progress-line-dot-item-text  progress-text-to-hide seventy-five-percent-text">
             <strong>75%</strong>
           </div>
       </div>
@@ -135,10 +135,6 @@ export default {
   letter-spacing: -4%;
 }
 
-.main-progress-bar{
-  margin-top: 30px;
-}
-
 .progress-line-dots{
   margin-top: -33px;
   display: flex;
@@ -170,14 +166,28 @@ export default {
   text-align: left;
   color: #FFFFFF;
   position: absolute;
-  margin-top: 90px;
-  margin-left: 20px;
 }
 
 
-
+@media screen and (width >= 700px ) and (width < 1200px) {
+  .seventy-five-percent-text{
+   display: none;
+  }
+}
 
 @media screen and (width >= 700px) {
+
+
+  .main-progress-bar{
+    margin-top:30px;
+  }
+
+  .progress-line-dot-item-text {
+    margin-top: 90px;
+    margin-left: 20px;
+  }
+
+
   .progress-line-dot-item-text strong {
     font-family: Aeroport;
     font-size: 24px;
@@ -199,6 +209,17 @@ export default {
 }
 
 @media screen and (width <700px) {
+
+
+  .progress-line-dot-item-text {
+    margin-top: 46px;
+    margin-left: 16px;
+  }
+
+  .main-progress-bar{
+    margin-top:14px;
+  }
+
   .progress-line-dot-item-text strong {
     font-family: Aeroport;
     font-size: 15px;
@@ -208,6 +229,7 @@ export default {
   .progress-block {
     padding: 24px 20px;
     margin: 0px 16px 32px;
+    height: 130px; 
   }
 
 
