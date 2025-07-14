@@ -2,6 +2,7 @@
   <v-dialog
       v-model="issueModal"
       class="issues-dialog-modal"
+      width="800"
       scrollable="true"
   >
 

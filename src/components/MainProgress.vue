@@ -1,5 +1,11 @@
 <template>
- 
+     
+
+    <div v-if="loading" class="loading">Loading...</div>
+
+    <div v-else-if="error" class="error">{{ error }}</div>
+    <div v-else-if="result">
+
 
    <div  class="progress-block" align="left"  ref="progressBlock">
      <h3>{{ t('progress-bar-header') }}</h3>
@@ -44,7 +50,7 @@
         <i class="v-icon notranslate v-theme--dark v-icon--size-x-small" aria-hidden="true"><!----></i>
         <div class="progress-line-dot-item-text  progress-text-to-hide seventy-five-percent-text">
             <strong>75%</strong>
-          </div>
+          </div> 
       </div>
       <div class="progress-line-dot-item">
       </div>
@@ -55,16 +61,10 @@
           </div>
       </div>
     </div>   
-  
-
-    <div v-if="loading" class="loading">Loading...</div>
-
-    <div v-else-if="error" class="error">{{ error }}</div>
-    <div v-else-if="result" class="v-timeline--completed" :style="{ width: result.getMainProgress.completed + '%'}" >
-  
-    </div>
 
    </div>
+</div>
+
 
 </template>
 
@@ -85,17 +85,6 @@ const MainProgress = gql`
 `;
 
 export default {
-  data() {
-    return {
-      sWidth: null
-    };
-  },
-  mounted() {
-    const progressBlock = this.$refs.progressBlock
-
-    console.log('inner width is: ' + progressBlock.clientWidth)
-    this.sWidth =  'calc( 10% + ' + progressBlock.clientWidth+ 'px)';
-  },
   setup() {
 
     const { result, loading, error} = useQuery(MainProgress);
